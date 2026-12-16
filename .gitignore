@@ -1,0 +1,37 @@
+# ── Dependencies & build output ─────────────────────────────
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+.vercel/
+
+# ── Secrets / env ───────────────────────────────────────────
+.env*
+!.env.example
+
+# ── OS noise ────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── GRID raw data COMPLIANCE RED LINE ───────────────────────
+# GRID official raw match files MUST NEVER be pushed to a public repo.
+# Only aggregated, non-reconstructable summaries (src/data/*.json) are committed.
+data/raw/
+*.zst
+*.jsonl
+*.ndjson
+
+# ── JetBrains (keep shareable config, ignore personal workspace) ──
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+.idea/dictionaries/
+.idea/httpRequests/
+.idea/dataSources.local.xml
+
+# ── Logs ────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+pnpm-debug.log*
