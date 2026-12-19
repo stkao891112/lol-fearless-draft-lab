@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fearless Draft Lab 操作說明書</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1120;--panel:#121a2e;--line:#24304a;--text:#dbe4f3;--muted:#8a9ab5;--blue:#4c8dff;--red:#ff5a5f;--gold:#f5b942;--green:#2fd08a;--side:250px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;font-size:16px}
+aside{position:fixed;inset:0 auto 0 0;width:var(--side);background:#0e1628;border-right:1px solid var(--line);padding:22px 16px;overflow-y:auto;z-index:20}
+aside .brand{font-weight:900;letter-spacing:.06em;font-size:15px;margin-bottom:4px}
+aside .sub{color:var(--muted);font-size:12px;margin-bottom:14px}
+aside .btns{display:flex;gap:6px;margin-bottom:18px}
+aside button{flex:1;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px;font:inherit;font-size:13px;cursor:pointer}
+aside nav a{display:block;color:var(--muted);text-decoration:none;font-size:14px;padding:5px 10px;border-left:2px solid transparent;border-radius:0 4px 4px 0}
+aside nav a:hover{color:var(--text)}
+aside nav a.on{color:#fff;border-left-color:var(--gold);background:#16213a}
+main{margin-left:var(--side);padding:36px 48px 80px;max-width:1180px}
+h1{font-weight:900;font-size:32px;margin:0 0 6px;letter-spacing:.02em}
+h2{font-weight:900;font-size:24px;margin:56px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-weight:700;font-size:18px;margin:26px 0 8px;color:var(--gold)}
+.lead{color:var(--muted);margin:0 0 20px}
+figure{margin:14px 0 22px}
+figure img{width:100%;border:1px solid var(--line);border-radius:8px;display:block}
+figcaption{color:var(--muted);font-size:13px;margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#16213a;font-weight:700;white-space:nowrap}
+td:first-child{white-space:nowrap;font-weight:500}
+code,kbd{font-family:Consolas,"Cascadia Mono",monospace;font-size:.92em;background:#1a2440;border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.tip{background:#13263a;border-left:4px solid var(--blue);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
+.warn{background:#2b2213;border-left:4px solid var(--gold);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
+.g{color:var(--green)}.r{color:var(--red)}.y{color:var(--gold)}.b{color:var(--blue)}
+ol.steps li{margin:4px 0}
+#menu{display:none;position:fixed;top:10px;right:10px;z-index:30;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;font-size:20px;padding:4px 12px}
+body.light{--bg:#f6f7fb;--panel:#fff;--line:#d5dbe6;--text:#1c2433;--muted:#5d6b82}
+body.light aside{background:#eef1f7}body.light th{background:#e8ecf4}body.light code,body.light kbd{background:#e8ecf4}
+body.light aside nav a.on{background:#dde4f2;color:#000}body.light .tip{background:#e6f0ff}body.light .warn{background:#fff4dc}
+@media (max-width:860px){
+  aside{transform:translateX(-100%);transition:transform .2s}
+  aside.open{transform:none}
+  #menu{display:block}
+  main{margin-left:0;padding:56px 16px 60px}
+  table{display:block;overflow-x:auto}
+  td:first-child{white-space:normal}
+}
+@media print{aside,#menu{display:none}main{margin:0;max-width:none}body{background:#fff;color:#000}h2{break-before:page}figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<button id="menu" aria-label="開啟目錄">☰</button>
+<aside id="side">
+  <div class="brand">FEARLESS DRAFT LAB</div>
+  <div class="sub">中文操作說明書 · 2026-12-19</div>
+  <div class="btns"><button id="theme">深／淺色</button><button onclick="print()">列印</button></div>
+  <nav id="toc">
+    <a href="#s0">開始之前</a>
+    <a href="#s1">畫面總覽</a>
+    <a href="#s2">頂部列：比分與按鈕</a>
+    <a href="#s3">左欄：我方英雄池</a>
+    <a href="#s4">英雄卡與決策燈號</a>
+    <a href="#s5">證據卡（點英雄）</a>
+    <a href="#s6">教練覆寫（⋯ 按鈕）</a>
+    <a href="#s7">中欄：Ban 建議＋功能矩陣</a>
+    <a href="#s8">右欄：對手英雄池</a>
+    <a href="#s9">Compare A/B（後悔值）</a>
+    <a href="#s10">Import 匯入資料</a>
+    <a href="#s11">90s War Room</a>
+    <a href="#s12">Prep 賽前準備單</a>
+    <a href="#s13">快捷鍵</a>
+    <a href="#s14">建議試用流程</a>
+  </nav>
+</aside>
+
+<main>
+<h1>Fearless Draft Lab 操作說明書</h1>
+<p class="lead">給英雄聯盟教練團的「Fearless 賽制選角帳本」：每選掉一隻英雄，這套工具會算出它讓後面場次（尤其 Game 5）少掉什麼。以下截圖都來自正式網站的 Demo 資料（虛構隊伍 Summit Blue vs Apex Red，BO5 第 4 場、比分 2:1）。</p>
+
+<h2 id="s0">開始之前</h2>
+<ul>
+  <li>網址：<code>https://lol-fearless-draft-lab.vercel.app/</code>（建議用電腦，寬度 1280px 以上；手機能開但很擠）。</li>
+  <li>不用登入、沒有後端。你改的比分、覆寫等設定存在<strong>自己這台瀏覽器</strong>，重開網頁還在。</li>
+  <li><strong>Fearless 賽制</strong>：一個系列賽中，雙方用過的英雄後面場次都不能再用。所以「現在選」等於「向未來借」。</li>
+</ul>
+<div class="tip">名詞速查：<strong>Draft Debt（選角債務）</strong>＝現在選這隻，未來要付的代價；<strong>Opponent Debt（對手債務）</strong>＝我方 Ban 掉它，對手要付的代價；<strong>R（comfort）</strong>＝選手剩下的拿手英雄厚度。</div>
+
+<h2 id="s1">畫面總覽</h2>
+<figure><img src="img/01_main.png" alt="主畫面"><figcaption>主畫面（Main Board）：上方是比分與按鈕，下方三欄＝我方｜戰術核心｜對手。</figcaption></figure>
+<table>
+<tr><th>區域</th><th>位置</th><th>用途</th></tr>
+<tr><td>頂部列</td><td>最上面三行</td><td>比分、切換畫面、匯入／重置、已鎖英雄</td></tr>
+<tr><td>OUR TEAM</td><td>左欄</td><td>我方五位選手剩下可用的英雄，各自的建議（選／保留／視情況）</td></tr>
+<tr><td>戰術核心</td><td>中欄</td><td>Ban 建議排行＋雙方八大功能覆蓋矩陣</td></tr>
+<tr><td>OPPONENT</td><td>右欄</td><td>對手五位選手剩下的英雄與威脅排名</td></tr>
+</table>
+
+<h2 id="s2">頂部列：比分與按鈕</h2>
+<figure><img src="img/02_header.png" alt="頂部列"><figcaption>頂部列</figcaption></figure>
+<table>
+<tr><th>按鈕／元素</th><th>功能</th></tr>
+<tr><td>SMB 2 : 1 APX · Game 4 · BO5</td><td>目前系列賽狀態（只顯示，不能點）。</td></tr>
+<tr><td>Main Board</td><td>回到主畫面（就是這張）。</td></tr>
+<tr><td>90s War Room</td><td>切到「90 秒戰情室」大字卡，場間快速決策用，見 <a href="#s11">War Room</a>。</td></tr>
+<tr><td>Prep</td><td>切到「賽前準備單」，可複製或列印，見 <a href="#s12">Prep</a>。</td></tr>
+<tr><td>Score: 0:0 … 2:2</td><td><strong>切換比分</strong>（我方:對手）。比分會改變「現在」和「未來」的權重，所以所有分數、燈號都會即時重算。帶 <code>●</code> 的是目前比分。</td></tr>
+<tr><td>Import</td><td>匯入自己的 JSON 資料集（例如用 GRID 資料轉出的檔案），見 <a href="#s10">Import</a>。</td></tr>
+<tr><td>Reset Demo</td><td>清掉所有自己的修改，回到 Demo 初始狀態。會先跳確認視窗。</td></tr>
+<tr><td>LOCKED (30)</td><td>前幾場已經用掉的英雄（G1～G3），藍框＝我方，紅框＝對手。這些都不能再選。</td></tr>
+</table>
+
+<h2 id="s3">左欄：我方英雄池</h2>
+<figure><img src="img/03_our.png" alt="我方欄" style="max-width:460px"><figcaption>OUR TEAM 欄</figcaption></figure>
+<ul>
+  <li><strong>PROTECT：Bastion 1.85</strong>：我方最需要保護的選手（剩下的拿手英雄最少）。</li>
+  <li>每一位選手一塊：位置（TOP／JGL／MID／BOT／SUP）、選手名、<strong>R 值</strong>（剩餘厚度，越低越危險）。名字前有 <span class="b">◆</span> 表示被標記為瓶頸選手。</li>
+  <li>每列是一隻可用英雄，右邊 <code>⋯</code> 打開<a href="#s6">教練覆寫</a>。</li>
+  <li>最下方 <strong>HOLD LIST</strong> 列出建議保留到後面再用的英雄；右下 <strong>⇄ Compare A/B (Regret)</strong> 打開<a href="#s9">比較抽屜</a>。</li>
+</ul>
+
+<h2 id="s4">英雄卡與決策燈號</h2>
+<table>
+<tr><th>卡片元素</th><th>意思</th></tr>
+<tr><td>英雄頭像＋名稱</td><td>點一下打開<a href="#s5">證據卡</a>。斷網或列印時頭像會變成文字縮寫徽章。</td></tr>
+<tr><td><code>S</code> / <code>C</code> / <code>B</code></td><td>熟練度：S＝招牌／王牌、C＝拿手（Comfort）、B＝備用（Backup）。</td></tr>
+<tr><td>Low Sample (n=1)</td><td>這隻英雄的比賽場數很少，數字已打折處理，參考就好。</td></tr>
+<tr><td><span class="g">▶ PLAY 23.11</span></td><td>綠燈：<strong>建議現在就選</strong>，數字是淨收益。</td></tr>
+<tr><td><span class="y">⏸ HOLD 71.17</span></td><td>橘燈：<strong>建議保留</strong>，數字是現在選它要付的債務。</td></tr>
+<tr><td>◇ COND 數字</td><td>灰色：視情況，可選可不選。</td></tr>
+<tr><td>右欄的 <code>#5</code></td><td>對手英雄的威脅排名（Ban 優先度）。</td></tr>
+<tr><td><span class="y">⚑BAIT</span></td><td>被標記為「誘餌 Ban」的英雄（對手故意亮出來騙你 Ban 的）。</td></tr>
+</table>
+
+<h2 id="s5">證據卡（點英雄）</h2>
+<figure><img src="img/06_evidence.png" alt="證據卡"><figcaption>點 Azir 後右側出現證據卡；按 Esc 或右上 × 關閉。</figcaption></figure>
+<p>每個數字都能在這裡看到怎麼算出來，分四塊：</p>
+<ol>
+  <li><strong>FORMULA BREAKDOWN</strong>：公式拆解（M、Prof、L、Fit 加權成優先度 P，再算出 DraftDebt 與 NetPick）。</li>
+  <li><strong>POOL IMPACT</strong>：選了之後該選手的 R 值會掉多少（例：Soren 2.45 → 1.45）。</li>
+  <li><strong>FUNCTION COVERAGE</strong>：哪些團隊功能會變弱，甚至 <span class="r">BANKRUPT（破產）</span>。</li>
+  <li><strong>SCORE STATE &amp; OVERRIDES</strong>：目前比分的權重、有沒有教練覆寫、套用的是哪條規則。</li>
+</ol>
+
+<h2 id="s6">教練覆寫（⋯ 按鈕）</h2>
+<figure><img src="img/07_override.png" alt="覆寫選單"><figcaption>按英雄右邊的 ⋯ 打開覆寫選單（我方英雄）。</figcaption></figure>
+<table>
+<tr><th>選項</th><th>功能</th></tr>
+<tr><td>Comfort / Backup / Ignore / Clear</td><td>（單選）教練覺得資料不準時，直接改這隻英雄的定位：當拿手、當備用、忽略不算、或清除覆寫。</td></tr>
+<tr><td>Reveal Cost</td><td>（我方）選它會洩漏戰術，額外加一點代價。</td></tr>
+<tr><td>Draft Insurance</td><td>（我方）把它當保險牌留著。</td></tr>
+<tr><td>Must Ban / Ban Bait</td><td>（對手英雄才有）標成必 Ban，或標成誘餌。兩者互斥，標其中一個會自動取消另一個並跳提示。</td></tr>
+</table>
+<div class="tip">所有覆寫都會立刻重算全部分數，並自動存在瀏覽器裡。想全部清掉就按頂部的 Reset Demo。</div>
+
+<h2 id="s7">中欄：Ban 建議＋功能矩陣</h2>
+<figure><img src="img/04_core.png" alt="戰術核心" style="max-width:560px"><figcaption>中欄：BAN RECOMMENDATIONS 與 FUNCTION MATRIX</figcaption></figure>
+<h3>BAN RECOMMENDATIONS</h3>
+<ul>
+  <li>依「Ban 掉後對手要付多少債」排序前 5 名，每列有一句英文理由。</li>
+  <li><span class="r">✕ DOUBLE BANKRUPTCY</span>：Ban 這隻會讓對手兩項功能同時破產，最划算。</li>
+  <li><strong>點任何一列</strong>會在矩陣上預覽 Ban 掉後的變化。</li>
+  <li><span class="y">Bait Watch</span>：提醒哪隻英雄可能是對手的誘餌。</li>
+</ul>
+<h3>FUNCTION MATRIX</h3>
+<p>八大團隊功能（Engage 開戰、Frontline 前排、AP／AD 傷害、Scaling 後期、Peel 保護、Pick 抓人、Lane Pressure 對線壓制），左邊我方、右邊對手。燈號：<span class="g">✓ HEALTHY 健康</span>、<span class="y">▵ THIN 偏薄</span>、<span class="r">! CRITICAL 危險</span>、<span class="r">✕ BANKRUPT 破產</span>。</p>
+
+<h2 id="s8">右欄：對手英雄池</h2>
+<figure><img src="img/05_opp.png" alt="對手欄" style="max-width:460px"><figcaption>OPPONENT 欄</figcaption></figure>
+<p>跟左欄一樣，但數字 <code>#1～#14</code> 是對手英雄的<strong>威脅排名</strong>。上方 <strong>BOTTLENECK：Marrow</strong> 是對手最脆弱的選手——針對他 Ban 效果最好。</p>
+
+<h2 id="s9">Compare A/B（後悔值）</h2>
+<figure><img src="img/08_regret.png" alt="後悔值抽屜"><figcaption>左欄底部「⇄ Compare A/B (Regret)」打開。</figcaption></figure>
+<table>
+<tr><th>元素</th><th>功能</th></tr>
+<tr><td>PICK / BAN</td><td>比較兩個「選角」方案，或兩個「Ban」方案。</td></tr>
+<tr><td>Plan A / Plan B 下拉</td><td>選兩隻英雄來比。</td></tr>
+<tr><td>Regret = 41.98</td><td>選 A 而不選 B 會多付的代價（越大越後悔）；下方一句話告訴你哪個比較便宜。</td></tr>
+<tr><td>SIDE BY SIDE</td><td>兩方案選完後，選手 R 值與八大功能的逐項對照。</td></tr>
+</table>
+<p>按 Esc 或右上 × 關閉。</p>
+
+<h2 id="s10">Import 匯入資料</h2>
+<figure><img src="img/09_import.png" alt="匯入對話框"><figcaption>頂部 Import 按鈕打開。</figcaption></figure>
+<ol class="steps">
+  <li>點「選擇檔案」，挑一個符合專案格式的 <code>.json</code>（Demo 格式可參考 <code>src/data/demo-bo5-game4.json</code>）。</li>
+  <li>格式或內容有錯，會列出前 5 筆錯誤（例如英雄重複、場次編號跳號、比賽其實已經打完），原本資料不會被動到。</li>
+  <li>成功後全部畫面換成新資料，<strong>比分會自動依已完成場次的勝負設定</strong>。</li>
+  <li>Cancel 或 Esc 關閉。開著時 Tab 鍵只會在對話框內移動，數字快捷鍵也暫停。</li>
+</ol>
+<div class="warn">GRID 原始資料不能直接匯入，要先在電腦上用 <code>npm run ingest</code> 轉成摘要 JSON。想回到 Demo 就按 Reset Demo。</div>
+
+<h2 id="s11">90s War Room</h2>
+<figure><img src="img/11_warroom.png" alt="War Room"><figcaption>場間 90 秒只看這三張卡。</figcaption></figure>
+<table>
+<tr><th>元素</th><th>功能</th></tr>
+<tr><td>01:30 ／ ▶ ／ ↺</td><td>90 秒倒數計時：▶ 開始／暫停，↺ 重設。</td></tr>
+<tr><td>比分按鈕</td><td>跟主畫面一樣，可直接改比分，三張卡即時更新。</td></tr>
+<tr><td>Main Board</td><td>回主畫面（或按 Esc）。</td></tr>
+<tr><td>1. BAN THIS</td><td>最該 Ban 的英雄與理由。</td></tr>
+<tr><td>2. HOLD / UNLOCK THIS</td><td>該保留還是該打出的王牌，以及替代選擇（例：Hold Azir，改選 Hwei）。把比分切到 1:2 會變成 UNLOCK AZIR。</td></tr>
+<tr><td>3. PROTECT THIS PLAYER</td><td>最需要保護的選手與注意事項。</td></tr>
+</table>
+
+<h2 id="s12">Prep 賽前準備單</h2>
+<figure><img src="img/12_prep.png" alt="Prep Sheet"><figcaption>Prep 畫面：整理成一頁的準備單。</figcaption></figure>
+<table>
+<tr><th>按鈕</th><th>功能</th></tr>
+<tr><td>Copy Markdown</td><td>把整份準備單複製成 Markdown 文字，可貼到 Discord／Notion。</td></tr>
+<tr><td>Print</td><td>列印或存成 PDF（A4／Letter 都排好版，頭像自動改成縮寫徽章）。</td></tr>
+<tr><td>Back to Main Board</td><td>回主畫面（或按 Esc）。</td></tr>
+</table>
+
+<h2 id="s13">快捷鍵</h2>
+<table>
+<tr><th>按鍵</th><th>功能</th></tr>
+<tr><td><kbd>1</kbd>～<kbd>9</kbd></td><td>依序切換比分 0:0、1:0、0:1、2:0、1:1、0:2、2:1、1:2、2:2（BO3 只有前 4 個）。</td></tr>
+<tr><td><kbd>M</kbd> / <kbd>W</kbd> / <kbd>P</kbd></td><td>切到 Main Board／War Room／Prep。</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>關閉證據卡、覆寫選單、抽屜、對話框；在 War Room／Prep 時回主畫面。</td></tr>
+</table>
+<p>在輸入框打字或對話框開著時，快捷鍵不會作用。</p>
+
+<h2 id="s14">建議試用流程（5 分鐘）</h2>
+<ol class="steps">
+  <li>開網站，先看中欄第一名：<strong>Ban Leona</strong>（Double Bankruptcy）。點它，看矩陣右邊對手的 Engage／Frontline 預覽變紅。</li>
+  <li>左欄點 <strong>Azir</strong>（HOLD 71.17），看證據卡為什麼建議保留。</li>
+  <li>頂部比分改成 <strong>1:2</strong>（或按 <kbd>8</kbd>），看 Azir 從 HOLD 變成建議打出；再改回 2:1（按 <kbd>7</kbd>）。</li>
+  <li>按左欄底部 <strong>Compare A/B</strong>，看 Azir vs Hwei 的後悔值 41.98。</li>
+  <li>在任一英雄的 <code>⋯</code> 改成 Ignore，看分數怎麼變；最後按 <strong>Reset Demo</strong> 還原。</li>
+  <li>按 <kbd>W</kbd> 進 War Room 試倒數，按 <kbd>P</kbd> 看準備單並試 Print。</li>
+</ol>
+<figure><img src="img/10_score12.png" alt="比分 1:2" style="max-width:460px"><figcaption>比分切到 1:2 時的我方欄（Azir 燈號改變）。</figcaption></figure>
+</main>
+
+<script>
+const side=document.getElementById('side');
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+side.querySelectorAll('a,button').forEach(a=>a.addEventListener('click',()=>side.classList.remove('open')));
+document.getElementById('theme').onclick=()=>{document.body.classList.toggle('light');try{localStorage.setItem('fdl-manual-theme',document.body.classList.contains('light')?'light':'dark')}catch(e){}};
+try{if(localStorage.getItem('fdl-manual-theme')==='light')document.body.classList.add('light')}catch(e){}
+const links=[...document.querySelectorAll('#toc a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-10% 0px -80% 0px'});
+document.querySelectorAll('h2[id]').forEach(h=>io.observe(h));
+</script>
+</body>
+</html>
