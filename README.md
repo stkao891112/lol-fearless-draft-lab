@@ -97,6 +97,8 @@ fearless-draft-lab/
 
 - 本專案使用 GRID 提供的官方賽事資料**僅於本機離線處理**。原始檔案（`.jsonl`／`.ndjson`／`.zst`，及 `data/raw/` 整個資料夾）**永不提交、永不上傳、永不部署**，由 `.gitignore` 第一道攔截，`scripts/check-compliance.ts` 第二道攔截（CI／提交前必跑）。
 - 公開 repo 與 Vercel 站台只包含經 `scripts/ingest-grid.ts` 產生的**聚合摘要**（每位選手每隻英雄的 `w/n`、全賽區 Pick/Ban 率、功能標籤），無逐場事件、無時間軸、無法反推原始資料。
+- 提交前必跑：`npm run precommit:check`（通過時印出 `✔ Compliance OK (N tracked files scanned)`，有違規則逐條列出 `✖ <rule>: <path>` 並以非 0 結束）。
+- 離線匯入：`npm run ingest -- <data/raw/xxx.jsonl | .jsonl.zst | 資料夾> <output.json> --team-a <id> --team-b <id> [--since YYYY-MM-DD] [--format BO5|BO3]`。逐行格式目前為本專案假設格式（`scripts/lib/types.ts` 的 `RawGameLine`），接上實際 GRID 匯出時只需調整 `scripts/lib/ingest/parse.ts`。
 - 公開 Demo 使用的 `src/data/demo-bo5-game4.json` 為**虛構隊伍與選手**（Summit Blue vs Apex Red），數值為示範用途設計，不代表任何真實隊伍或選手。
 
 ### Riot Games Legal Jibber Jabber（預留聲明，正式頁尾照登）

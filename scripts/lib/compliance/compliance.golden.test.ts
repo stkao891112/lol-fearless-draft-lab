@@ -48,7 +48,7 @@ describe("checkCompliance（docs/02 §6.2）", () => {
 
   it("金鑰：有值才算；.env.example 空值除外；不跨行", () => {
     expect(rules({ "src/a.ts": `const k = "${KEY}=abc123";` })).toContain("secret:src/a.ts");
-    expect(rules({ "b.http": "X-API-KEY: zz9" })).toContain("secret:b.http");
+    expect(rules({ "b.http": "X-API-" + "KEY: zz9" })).toContain("secret:b.http");
     expect(rules({ ".env.example": `${KEY}=\nOTHER=1\n` })).toEqual([]);
     expect(rules({ "docs/c.md": "header 名稱是 x-api-key（說明文字）" })).toEqual([]);
   });

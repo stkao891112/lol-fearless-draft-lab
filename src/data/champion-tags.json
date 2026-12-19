@@ -1,0 +1,591 @@
+{
+  "Aatrox": {
+    "name": "Aatrox",
+    "primaryTags": [
+      "AD_DAMAGE",
+      "LANE_PRESSURE"
+    ],
+    "secondaryTags": [
+      "FRONTLINE"
+    ],
+    "counterValue": 0.5
+  },
+  "Ahri": {
+    "name": "Ahri",
+    "primaryTags": [
+      "AP_DAMAGE",
+      "PICK"
+    ],
+    "secondaryTags": [
+      "LANE_PRESSURE"
+    ],
+    "counterValue": 0.5
+  },
+  "Alistar": {
+    "name": "Alistar",
+    "primaryTags": [
+      "ENGAGE",
+      "FRONTLINE"
+    ],
+    "secondaryTags": [
+      "PEEL"
+    ],
+    "counterValue": 0.5
+  },
+  "Ashe": {
+    "name": "Ashe",
+    "primaryTags": [
+      "AD_DAMAGE",
+      "PICK"
+    ],
+    "secondaryTags": [
+      "LANE_PRESSURE"
+    ],
+    "counterValue": 0.5
+  },
+  "Aurora": {
+    "name": "Aurora",
+    "primaryTags": [
+      "AP_DAMAGE",
+      "PICK"
+    ],
+    "secondaryTags": [
+      "LANE_PRESSURE"
+    ],
+    "counterValue": 0.5
+  },
+  "Azir": {
+    "name": "Azir",
+    "primaryTags": [
+      "SCALING",
+      "AP_DAMAGE"
+    ],
+    "secondaryTags": [
+      "LANE_PRESSURE"
+    ],
+    "counterValue": 0.65
+  },
+  "Braum": {
+    "name": "Braum",
+    "primaryTags": [
+      "PEEL",
+      "FRONTLINE"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.5
+  },
+  "Caitlyn": {
+    "name": "Caitlyn",
+    "primaryTags": [
+      "LANE_PRESSURE",
+      "AD_DAMAGE"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.5
+  },
+  "Camille": {
+    "name": "Camille",
+    "primaryTags": [
+      "PICK"
+    ],
+    "secondaryTags": [
+      "LANE_PRESSURE"
+    ],
+    "counterValue": 0.4
+  },
+  "Cassiopeia": {
+    "name": "Cassiopeia",
+    "primaryTags": [
+      "SCALING",
+      "AP_DAMAGE"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.4
+  },
+  "Corki": {
+    "name": "Corki",
+    "primaryTags": [
+      "AD_DAMAGE",
+      "LANE_PRESSURE"
+    ],
+    "secondaryTags": [
+      "AP_DAMAGE"
+    ],
+    "counterValue": 0.5
+  },
+  "Draven": {
+    "name": "Draven",
+    "primaryTags": [
+      "LANE_PRESSURE",
+      "AD_DAMAGE"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.4
+  },
+  "Ezreal": {
+    "name": "Ezreal",
+    "primaryTags": [
+      "AD_DAMAGE",
+      "LANE_PRESSURE"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.5
+  },
+  "Gnar": {
+    "name": "Gnar",
+    "primaryTags": [
+      "FRONTLINE",
+      "LANE_PRESSURE"
+    ],
+    "secondaryTags": [
+      "ENGAGE"
+    ],
+    "counterValue": 0.5
+  },
+  "Graves": {
+    "name": "Graves",
+    "primaryTags": [
+      "AD_DAMAGE"
+    ],
+    "secondaryTags": [
+      "LANE_PRESSURE"
+    ],
+    "counterValue": 0.35
+  },
+  "Gwen": {
+    "name": "Gwen",
+    "primaryTags": [
+      "AP_DAMAGE",
+      "SCALING"
+    ],
+    "secondaryTags": [
+      "FRONTLINE"
+    ],
+    "counterValue": 0.5
+  },
+  "Hwei": {
+    "name": "Hwei",
+    "primaryTags": [
+      "AP_DAMAGE",
+      "PICK"
+    ],
+    "secondaryTags": [
+      "SCALING"
+    ],
+    "counterValue": 0.7
+  },
+  "JarvanIV": {
+    "name": "Jarvan IV",
+    "primaryTags": [
+      "ENGAGE",
+      "PICK"
+    ],
+    "secondaryTags": [
+      "FRONTLINE"
+    ],
+    "counterValue": 0.45
+  },
+  "Jax": {
+    "name": "Jax",
+    "primaryTags": [
+      "AD_DAMAGE",
+      "SCALING"
+    ],
+    "secondaryTags": [
+      "FRONTLINE"
+    ],
+    "counterValue": 0.5
+  },
+  "Jayce": {
+    "name": "Jayce",
+    "primaryTags": [
+      "LANE_PRESSURE",
+      "AD_DAMAGE"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.55
+  },
+  "Jinx": {
+    "name": "Jinx",
+    "primaryTags": [
+      "AD_DAMAGE",
+      "SCALING"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.5
+  },
+  "KSante": {
+    "name": "K'Sante",
+    "primaryTags": [
+      "FRONTLINE",
+      "AD_DAMAGE"
+    ],
+    "secondaryTags": [
+      "PEEL"
+    ],
+    "counterValue": 0.5
+  },
+  "Kaisa": {
+    "name": "Kai'Sa",
+    "primaryTags": [
+      "AD_DAMAGE",
+      "SCALING"
+    ],
+    "secondaryTags": [
+      "PICK"
+    ],
+    "counterValue": 0.5
+  },
+  "Kalista": {
+    "name": "Kalista",
+    "primaryTags": [
+      "AD_DAMAGE",
+      "LANE_PRESSURE"
+    ],
+    "secondaryTags": [
+      "PICK"
+    ],
+    "counterValue": 0.5
+  },
+  "Karma": {
+    "name": "Karma",
+    "primaryTags": [
+      "LANE_PRESSURE",
+      "PEEL"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.35
+  },
+  "Leblanc": {
+    "name": "LeBlanc",
+    "primaryTags": [
+      "PICK",
+      "AP_DAMAGE"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.6
+  },
+  "LeeSin": {
+    "name": "Lee Sin",
+    "primaryTags": [
+      "PICK",
+      "LANE_PRESSURE"
+    ],
+    "secondaryTags": [
+      "ENGAGE"
+    ],
+    "counterValue": 0.75
+  },
+  "Leona": {
+    "name": "Leona",
+    "primaryTags": [
+      "ENGAGE",
+      "FRONTLINE"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.6
+  },
+  "Lucian": {
+    "name": "Lucian",
+    "primaryTags": [
+      "AD_DAMAGE",
+      "LANE_PRESSURE"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.5
+  },
+  "Lulu": {
+    "name": "Lulu",
+    "primaryTags": [
+      "PEEL"
+    ],
+    "secondaryTags": [
+      "SCALING"
+    ],
+    "counterValue": 0.4
+  },
+  "Maokai": {
+    "name": "Maokai",
+    "primaryTags": [
+      "FRONTLINE",
+      "ENGAGE"
+    ],
+    "secondaryTags": [
+      "PEEL"
+    ],
+    "counterValue": 0.5
+  },
+  "MonkeyKing": {
+    "name": "Wukong",
+    "primaryTags": [
+      "ENGAGE",
+      "AD_DAMAGE"
+    ],
+    "secondaryTags": [
+      "FRONTLINE"
+    ],
+    "counterValue": 0.55
+  },
+  "Nami": {
+    "name": "Nami",
+    "primaryTags": [
+      "PEEL",
+      "LANE_PRESSURE"
+    ],
+    "secondaryTags": [
+      "ENGAGE"
+    ],
+    "counterValue": 0.5
+  },
+  "Nautilus": {
+    "name": "Nautilus",
+    "primaryTags": [
+      "ENGAGE",
+      "FRONTLINE"
+    ],
+    "secondaryTags": [
+      "PICK"
+    ],
+    "counterValue": 0.5
+  },
+  "Nidalee": {
+    "name": "Nidalee",
+    "primaryTags": [
+      "LANE_PRESSURE",
+      "PICK"
+    ],
+    "secondaryTags": [
+      "AP_DAMAGE"
+    ],
+    "counterValue": 0.5
+  },
+  "Orianna": {
+    "name": "Orianna",
+    "primaryTags": [
+      "AP_DAMAGE",
+      "SCALING"
+    ],
+    "secondaryTags": [
+      "ENGAGE"
+    ],
+    "counterValue": 0.5
+  },
+  "Ornn": {
+    "name": "Ornn",
+    "primaryTags": [
+      "FRONTLINE",
+      "ENGAGE"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.45
+  },
+  "Poppy": {
+    "name": "Poppy",
+    "primaryTags": [
+      "FRONTLINE",
+      "PEEL"
+    ],
+    "secondaryTags": [
+      "ENGAGE"
+    ],
+    "counterValue": 0.8
+  },
+  "Rakan": {
+    "name": "Rakan",
+    "primaryTags": [
+      "ENGAGE",
+      "PEEL"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.5
+  },
+  "Rell": {
+    "name": "Rell",
+    "primaryTags": [
+      "ENGAGE",
+      "FRONTLINE"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.5
+  },
+  "Renata": {
+    "name": "Renata Glasc",
+    "primaryTags": [
+      "PEEL",
+      "PICK"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.5
+  },
+  "Renekton": {
+    "name": "Renekton",
+    "primaryTags": [
+      "AD_DAMAGE",
+      "LANE_PRESSURE"
+    ],
+    "secondaryTags": [
+      "FRONTLINE"
+    ],
+    "counterValue": 0.5
+  },
+  "Rumble": {
+    "name": "Rumble",
+    "primaryTags": [
+      "AP_DAMAGE",
+      "LANE_PRESSURE"
+    ],
+    "secondaryTags": [
+      "FRONTLINE"
+    ],
+    "counterValue": 0.5
+  },
+  "Sejuani": {
+    "name": "Sejuani",
+    "primaryTags": [
+      "ENGAGE",
+      "FRONTLINE"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.5
+  },
+  "Skarner": {
+    "name": "Skarner",
+    "primaryTags": [
+      "ENGAGE",
+      "FRONTLINE"
+    ],
+    "secondaryTags": [
+      "PICK"
+    ],
+    "counterValue": 0.5
+  },
+  "Smolder": {
+    "name": "Smolder",
+    "primaryTags": [
+      "SCALING"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.35
+  },
+  "Sylas": {
+    "name": "Sylas",
+    "primaryTags": [
+      "AP_DAMAGE"
+    ],
+    "secondaryTags": [
+      "ENGAGE"
+    ],
+    "counterValue": 0.55
+  },
+  "Syndra": {
+    "name": "Syndra",
+    "primaryTags": [
+      "AP_DAMAGE",
+      "PICK"
+    ],
+    "secondaryTags": [
+      "SCALING"
+    ],
+    "counterValue": 0.5
+  },
+  "Taliyah": {
+    "name": "Taliyah",
+    "primaryTags": [
+      "AP_DAMAGE",
+      "PICK"
+    ],
+    "secondaryTags": [
+      "LANE_PRESSURE"
+    ],
+    "counterValue": 0.5
+  },
+  "Thresh": {
+    "name": "Thresh",
+    "primaryTags": [
+      "PICK",
+      "PEEL"
+    ],
+    "secondaryTags": [
+      "ENGAGE"
+    ],
+    "counterValue": 0.6
+  },
+  "Varus": {
+    "name": "Varus",
+    "primaryTags": [
+      "AD_DAMAGE",
+      "PICK"
+    ],
+    "secondaryTags": [
+      "LANE_PRESSURE"
+    ],
+    "counterValue": 0.5
+  },
+  "Vi": {
+    "name": "Vi",
+    "primaryTags": [
+      "ENGAGE",
+      "PICK"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.5
+  },
+  "Viego": {
+    "name": "Viego",
+    "primaryTags": [
+      "AD_DAMAGE",
+      "PICK"
+    ],
+    "secondaryTags": [
+      "SCALING"
+    ],
+    "counterValue": 0.5
+  },
+  "Viktor": {
+    "name": "Viktor",
+    "primaryTags": [
+      "SCALING",
+      "AP_DAMAGE"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.4
+  },
+  "Xayah": {
+    "name": "Xayah",
+    "primaryTags": [
+      "AD_DAMAGE",
+      "PEEL"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.55
+  },
+  "XinZhao": {
+    "name": "Xin Zhao",
+    "primaryTags": [
+      "ENGAGE",
+      "AD_DAMAGE"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.5
+  },
+  "Yone": {
+    "name": "Yone",
+    "primaryTags": [
+      "AD_DAMAGE",
+      "SCALING"
+    ],
+    "secondaryTags": [
+      "FRONTLINE"
+    ],
+    "counterValue": 0.5
+  },
+  "Zeri": {
+    "name": "Zeri",
+    "primaryTags": [
+      "SCALING",
+      "AD_DAMAGE"
+    ],
+    "secondaryTags": [],
+    "counterValue": 0.55
+  }
+}
