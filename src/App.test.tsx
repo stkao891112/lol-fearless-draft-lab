@@ -23,3 +23,16 @@ describe("App view 切換", () => {
     expect(screen.queryByTestId("prep-sheet")).toBeNull();
   });
 });
+
+describe("Esc 回 Main（§5.5）", () => {
+  afterEach(() => { cleanup(); act(() => draftStore.getState().resetDemo()); });
+  it("War Room／Prep 按 Esc 回 Main；Main 下 Esc 不改 view", () => {
+    render(<App />);
+    press("Escape");
+    expect(draftStore.getState().view).toBe("MAIN");
+    press("w"); press("Escape");
+    expect(draftStore.getState().view).toBe("MAIN");
+    press("p"); press("Escape");
+    expect(draftStore.getState().view).toBe("MAIN");
+  });
+});

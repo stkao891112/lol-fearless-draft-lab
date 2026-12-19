@@ -8,7 +8,10 @@ import { previewRedAfterBan } from "./preview";
 import { TAG_LABEL, selectWarRoom } from "./reasons";
 import type { CoverageBand, EvaluatedSeries, WarRoomCards } from "./types";
 
-export const PREP_FLIP_STATES: readonly ScoreState[] = ["1:2", "2:2"];
+/** ⑤ 試算比分：BO5 用 1:2、2:2；BO3 用映射等價的 0:1、1:1（BO3_SCORE_MAP：0:1→1:2、1:1→2:2） */
+export const PREP_FLIP_STATES: Record<SeriesDataset["format"], readonly ScoreState[]> = {
+  BO5: ["1:2", "2:2"], BO3: ["0:1", "1:1"],
+};
 export const FORMULA_VERSION = "v1";
 const EPS = 1e-9;
 
@@ -34,10 +37,11 @@ export interface PrepSheetData {
   /** ④ 8 列，依 FUNCTION_TAGS 順序；redAfterBan 為 Ban 掉 banList 第 1 名後（無 Ban 時等於 red） */
   matrix: { tag: string; label: string; blue: number; red: number; redAfterBan: number;
             blueBand: CoverageBand; redBand: CoverageBand; redAfterBanBand: CoverageBand }[];
-  /** ⑤ 依 PREP_FLIP_STATES 順序 */
+  /** ⑤ 依 PREP_FLIP_STATES[format] 順序；allDebtZero 在無候選時為 false */
   flips: { scoreState: ScoreState; pick: (NonNullable<WarRoomCards["pick"]> & { name: string }) | null;
            allDebtZero: boolean }[];
-  /** ⑥ 只列有英雄的群組，順序固定：Must Ban, Reveal Cost, Draft Insurance, Ban Bait, Comfort, Backup, Ignore */
+  /** ⑥ resolveOverrides 後所有生效覆寫（含資料預設 defaultTacticalTags，docs/02 §4.1／§5.4 範例即如此）。
+   *  只列有英雄的群組，順序固定：Must Ban, Reveal Cost, Draft Insurance, Ban Bait, Comfort, Backup, Ignore */
   overrides: { label: string; names: string[] }[];
 }
 
@@ -97,13 +101,13 @@ export function buildPrepSheetData(
   }));
 
   // ⑤
-  const flips = PREP_FLIP_STATES.map(fs => {
+  const flips = PREP_FLIP_STATES[dataset.format].map(fs => {
     const fsSeries = compute(fs);
     const p = selectWarRoom(fsSeries).pick;
     return {
       scoreState: fs,
       pick: p === null ? null : { ...p, name: nameOf(p.championId) },
-      allDebtZero: fsSeries.ourChampions.every(c => Math.abs(c.draftDebt ?? 0) < EPS),
+      allDebtZero: fsSeries.ourChampions.length > 0 && fsSeries.ourChampions.every(c => Math.abs(c.draftDebt ?? 0) < EPS),
     };
   });
 

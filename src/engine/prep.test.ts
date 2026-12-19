@@ -61,4 +61,21 @@ describe("buildPrepSheetData（Demo 2:1）", () => {
     expect(e.banPlan.top).toEqual([]);
     for (const r of e.matrix) expect(r.redAfterBan).toBe(r.red);
   });
+  it("全部我方 IGNORE：flips allDebtZero 為 false（不因空陣列成立）", () => {
+    const st = createDraftStore().getState();
+    const ov = structuredClone(st.overrides);
+    for (const k of Object.keys(ov.BLUE)) ov.BLUE[k] = { ...ov.BLUE[k]!, status: "IGNORE" };
+    const e = computePrepSheet({ ...st, overrides: ov }, AT);
+    expect(e.flips.map(f => f.allDebtZero)).toEqual([false, false]);
+  });
+});
+
+describe("buildPrepSheetData（BO3）", () => {
+  it("BO3 不丟例外，flips 用 0:1、1:1", () => {
+    const st = createDraftStore().getState();
+    const ds = { ...st.dataset, format: "BO3" as const, completedGames: st.dataset.completedGames.slice(0, 2) };
+    const e = computePrepSheet({ dataset: ds, scoreState: "1:1", overrides: st.overrides }, AT);
+    expect(e.flips.map(f => f.scoreState)).toEqual(["0:1", "1:1"]);
+    expect(e.flips[1]!.allDebtZero).toBe(true);
+  });
 });

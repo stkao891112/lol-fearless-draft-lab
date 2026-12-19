@@ -1,7 +1,7 @@
 // Block 06 T0：§5.2 全域快捷鍵（1–9 比分、W／P／M 切換畫面）。原在 SeriesScoreboard，
 // 但 Scoreboard 只在 Main Board 顯示，切到 War Room／Prep 會失效，所以移到 App 層。
 import { useEffect } from "react";
-import { useDraftStore } from "../../store/useDraftStore";
+import { draftStore, useDraftStore } from "../../store/useDraftStore";
 import { scoresFor } from "./constants";
 
 /** 焦點在可輸入元素時不觸發快捷鍵（避免打字誤觸） */
@@ -22,6 +22,15 @@ export function useGlobalHotkeys(): void {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (isEditableTarget(e.target)) return;
+      // §5.5：War Room／Prep 按 Esc 回 Main；Main 下不處理（留給 EvidenceCard／OverridePopover）；
+      // 畫面內對話框自己處理 Esc 時會 preventDefault，這裡就不動作
+      if (e.key === "Escape") {
+        if (!e.defaultPrevented) {
+          const v = draftStore.getState().view;
+          if (v === "WAR_ROOM" || v === "PREP") setView("MAIN");
+        }
+        return;
+      }
       const key = e.key;
       if (key.length === 1 && key >= "1" && key <= "9") {
         const target = scores[Number(key) - 1];
