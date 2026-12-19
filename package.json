@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "ingest": "tsx scripts/ingest-grid.ts",
+    "precommit:check": "tsx scripts/check-compliance.ts"
   },
   "dependencies": {
     "lucide-react": "^1.94.0",
@@ -22,12 +24,15 @@
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^4.7.0",
     "@vitest/ui": "^3.2.7",
+    "fzstd": "^0.1.1",
     "happy-dom": "^21.0.4",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vite": "^6.4.6",
     "vitest": "^3.2.7"
