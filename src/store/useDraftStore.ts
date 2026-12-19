@@ -262,6 +262,8 @@ export function createDraftStore(storage?: StateStorage) {
 
           setView: (v) => set({ view: v }),
 
+          selectChampion: (sel) => set({ selectedChampion: sel }),
+
           dismissToast: (id) => set({ toasts: get().toasts.filter((t) => t.id !== id) }),
         };
       },

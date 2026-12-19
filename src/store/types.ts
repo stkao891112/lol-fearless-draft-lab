@@ -31,6 +31,8 @@ export interface DraftState {
   importDataset(json: unknown): { ok: true } | { ok: false; issues: string[] };
   resetDemo(): void;
   setView(v: View): void;
+  /** Block 05 T0：開／關 Evidence Card（null = 關閉）。不持久化 */
+  selectChampion(sel: { side: Side; championId: string } | null): void;
   dismissToast(id: number): void;
 }
 
