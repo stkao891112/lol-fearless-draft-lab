@@ -81,4 +81,25 @@ export interface EvaluatedSeries {
   oppChampions: EvaluatedChampion[];
   banList: BanEntry[];             // MUST_BAN 釘選置頂，其餘依 §3.6 規則排序
   baitWatch: BaitWatchEntry[];
+  /** Block 03 由 reasons.ts 填入：我方 Protect 理由（§4.2 Protect 模板） */
+  protect?: ProtectReason;
+}
+
+// ── Block 03 T0 補定：理由引擎與 War Room 輸出型別 ─────────
+
+export interface ProtectReason {
+  playerId: string;              // 0 Comfort Left 選手優先（§5.6），否則 blue.bottleneckPlayerId
+  flexChampionId: string | null; // 瓶頸選手池中同陣營他人也持有、P 最高者；無則 null
+  headline: string;
+}
+
+export type PickCardKind = "HOLD" | "UNLOCK" | "PLAY" | "BEST_CONDITIONAL";
+
+/** docs/02 §5.3 三張卡的選取結果（純資料，UI 只負責排版） */
+export interface WarRoomCards {
+  ban: { championId: string; oppDebtBan: number; pinned: boolean;
+         blastRadius: FunctionTag[]; zeroComfortPlayerId: string | null; headline: string } | null;
+  pick: { kind: PickCardKind; championId: string; draftDebt: number; netPickScore: number;
+          playInstead: { championId: string; netPickScore: number } | null; headline: string } | null;
+  protect: { playerId: string; rEff: number; flexChampionId: string | null; headline: string };
 }

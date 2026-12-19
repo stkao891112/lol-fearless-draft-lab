@@ -523,7 +523,7 @@ Ban 方案（`2:1`）：A = Ban Leona（81.26）、B = Ban Lee Sin（72.30）→
 | Ban（Blast = 1） | `Ban {champion}: {oppTeam} loses its last reliable {tagA}.` |
 | Ban（一般） | `Ban {champion}: inflicts {oppDebtBan} Opponent Debt; {oppPlayer} drops to {rEffAfter} comfort.` |
 | Bait Watch | `{champion} is flagged as Ban Bait — let them pick it. Counter ready: {counterHint}.`（`counterHint` 未填時 fallback 為 `keep your counter-pick ready`；Demo 資料填 `Poppy`） |
-| Protect | `Protect {player}: thinnest pool on our side ({rEff} comfort left). Don't flex {flexChampion} away from them.`（無跨位英雄時改為 `Don't spend {bestChampion} before Game 5.`） |
+| Protect | `Protect {player}: thinnest pool on our side ({rEff} comfort left). Don't flex {flexChampion} away from {player}.`（無跨位英雄時改為 `Don't spend {bestChampion} before Game 5.`）。Block 03 校正：句尾由 `them` 改為 `{player}`，對齊 §5.3 線框；Blast ≥ 2 但選手未歸零時改用 `Ban {champion}: {oppTeam} goes bankrupt on {tagA} & {tagB}.` |
 | 後綴：小樣本 | ` (Low Sample, n={n})` |
 | 後綴：Flex Contention | ` ⚠ Flex Contention: {champion} anchors {roleA} and {roleB}.` |
 

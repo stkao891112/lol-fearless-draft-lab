@@ -3,6 +3,10 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.tsx";
 
+if (import.meta.env.DEV) {
+  void import("./devtools.ts").then(m => m.installDevtools());
+}
+
 const root = document.getElementById("root");
 if (!root) throw new Error("Root element #root not found");
 

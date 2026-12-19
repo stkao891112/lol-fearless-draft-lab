@@ -27,10 +27,10 @@
 
 ### Block 03（H05–H06）：Zustand 狀態庫＋決定論理由引擎
 
-- [ ] `useDraftStore.ts`（docs/02 §7）：`setScore`、`setStatus`（`MUST_BAN`↔`BAN_BAIT` 互斥）、`toggleTag`、`resetDemo`、`persist`（key `fdl:v1`）
-- [ ] `localStorage` 損毀時的降級（Zod 驗證失敗 → 載 Demo ＋ toast）
-- [ ] `reasons.ts`：docs/02 §4.2 全部模板＋ `EvidenceCard` 組裝；`reasons.test.ts` 對 Azir@2:1、Azir@1:2、Leona、Lee Sin Bait 驗證完整字串
-- [ ] **檢查點：** 在瀏覽器 console 呼叫 store 切比分，輸出的 headline 與 docs/02 §5.3 線框圖文字一致
+- [x] `useDraftStore.ts`（docs/02 §7）：`setScore`、`setStatus`（`MUST_BAN`↔`BAN_BAIT` 互斥）、`toggleTag`、`resetDemo`、`persist`（key `fdl:v1`）
+- [x] `localStorage` 損毀時的降級（Zod 驗證失敗 → 載 Demo ＋ toast）
+- [x] `reasons.ts`：docs/02 §4.2 全部模板＋ `EvidenceCard` 組裝；`reasons.test.ts` 對 Azir@2:1、Azir@1:2、Leona、Lee Sin Bait 驗證完整字串
+- [x] **檢查點：** 在瀏覽器 console 呼叫 store 切比分，輸出的 headline 與 docs/02 §5.3 線框圖文字一致
 
 ### Block 04（H07–H08）：主戰情室 UI 上半部
 
