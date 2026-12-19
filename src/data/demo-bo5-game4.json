@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "seriesId": "demo-smb-apx-bo5",
+  "format": "BO5",
+  "source": "DEMO_FICTIONAL",
+  "generatedAt": "2026-12-16T00:00:00.000Z",
+  "ourTeam": {
+    "id": "smb",
+    "name": "Summit Blue",
+    "tag": "SMB",
+    "side": "BLUE",
+    "players": [
+      {
+        "id": "smb-top",
+        "handle": "Bastion",
+        "role": "TOP",
+        "pool": [
+          { "championId": "Aurora", "tier": "COMFORT", "wins": 5, "games": 7, "counterValue": 0.5, "defaultTacticalTags": ["REVEAL_COST"] },
+          { "championId": "Ornn", "tier": "COMFORT", "wins": 4, "games": 6, "counterValue": 0.45, "defaultTacticalTags": [] },
+          { "championId": "Poppy", "tier": "BACKUP", "wins": 1, "games": 2, "counterValue": 0.6, "defaultTacticalTags": ["DRAFT_INSURANCE"] }
+        ]
+      },
+      {
+        "id": "smb-jgl",
+        "handle": "Kestrel",
+        "role": "JGL",
+        "pool": [
+          { "championId": "MonkeyKing", "tier": "SIGNATURE", "wins": 9, "games": 12, "counterValue": 0.55, "defaultTacticalTags": [] },
+          { "championId": "JarvanIV", "tier": "COMFORT", "wins": 5, "games": 8, "counterValue": 0.45, "defaultTacticalTags": [] },
+          { "championId": "Poppy", "tier": "COMFORT", "wins": 4, "games": 5, "counterValue": 0.8, "defaultTacticalTags": ["DRAFT_INSURANCE"] }
+        ]
+      },
+      {
+        "id": "smb-mid",
+        "handle": "Soren",
+        "role": "MID",
+        "pool": [
+          { "championId": "Azir", "tier": "SIGNATURE", "wins": 11, "games": 14, "counterValue": 0.65, "defaultTacticalTags": [] },
+          { "championId": "Hwei", "tier": "COMFORT", "wins": 6, "games": 8, "counterValue": 0.7, "defaultTacticalTags": [] },
+          { "championId": "Viktor", "tier": "BACKUP", "wins": 2, "games": 3, "counterValue": 0.4, "defaultTacticalTags": [] },
+          { "championId": "Aurora", "tier": "BACKUP", "wins": 1, "games": 2, "counterValue": 0.5, "defaultTacticalTags": ["REVEAL_COST"] }
+        ]
+      },
+      {
+        "id": "smb-bot",
+        "handle": "Vale",
+        "role": "BOT",
+        "pool": [
+          { "championId": "Xayah", "tier": "SIGNATURE", "wins": 10, "games": 13, "counterValue": 0.55, "defaultTacticalTags": [] },
+          { "championId": "Lucian", "tier": "COMFORT", "wins": 5, "games": 7, "counterValue": 0.5, "defaultTacticalTags": [] },
+          { "championId": "Draven", "tier": "BACKUP", "wins": 1, "games": 1, "counterValue": 0.4, "defaultTacticalTags": [] }
+        ]
+      },
+      {
+        "id": "smb-sup",
+        "handle": "Halden",
+        "role": "SUP",
+        "pool": [
+          { "championId": "Thresh", "tier": "SIGNATURE", "wins": 8, "games": 11, "counterValue": 0.6, "defaultTacticalTags": [] },
+          { "championId": "Nami", "tier": "COMFORT", "wins": 5, "games": 8, "counterValue": 0.5, "defaultTacticalTags": [] },
+          { "championId": "Poppy", "tier": "BACKUP", "wins": 0, "games": 0, "counterValue": 0.6, "defaultTacticalTags": ["DRAFT_INSURANCE"] }
+        ]
+      }
+    ]
+  },
+  "opponent": {
+    "id": "apx",
+    "name": "Apex Red",
+    "tag": "APX",
+    "side": "RED",
+    "players": [
+      {
+        "id": "apx-top",
+        "handle": "Ironside",
+        "role": "TOP",
+        "pool": [
+          { "championId": "Jayce", "tier": "SIGNATURE", "wins": 8, "games": 11, "counterValue": 0.55, "defaultTacticalTags": [] },
+          { "championId": "Gwen", "tier": "COMFORT", "wins": 4, "games": 6, "counterValue": 0.5, "defaultTacticalTags": [] },
+          { "championId": "Camille", "tier": "BACKUP", "wins": 1, "games": 2, "counterValue": 0.4, "defaultTacticalTags": [] }
+        ]
+      },
+      {
+        "id": "apx-jgl",
+        "handle": "Corvid",
+        "role": "JGL",
+        "pool": [
+          { "championId": "LeeSin", "tier": "SIGNATURE", "wins": 10, "games": 13, "counterValue": 0.75, "defaultTacticalTags": ["BAN_BAIT"], "counterHint": "Poppy" },
+          { "championId": "Nidalee", "tier": "BACKUP", "wins": 2, "games": 4, "counterValue": 0.5, "defaultTacticalTags": [] },
+          { "championId": "Graves", "tier": "BACKUP", "wins": 2, "games": 3, "counterValue": 0.35, "defaultTacticalTags": [] }
+        ]
+      },
+      {
+        "id": "apx-mid",
+        "handle": "Quill",
+        "role": "MID",
+        "pool": [
+          { "championId": "Leblanc", "tier": "SIGNATURE", "wins": 9, "games": 12, "counterValue": 0.6, "defaultTacticalTags": [] },
+          { "championId": "Sylas", "tier": "COMFORT", "wins": 5, "games": 7, "counterValue": 0.55, "defaultTacticalTags": [] },
+          { "championId": "Cassiopeia", "tier": "BACKUP", "wins": 1, "games": 2, "counterValue": 0.4, "defaultTacticalTags": [] }
+        ]
+      },
+      {
+        "id": "apx-bot",
+        "handle": "Rook",
+        "role": "BOT",
+        "pool": [
+          { "championId": "Zeri", "tier": "SIGNATURE", "wins": 9, "games": 12, "counterValue": 0.55, "defaultTacticalTags": [] },
+          { "championId": "Caitlyn", "tier": "COMFORT", "wins": 4, "games": 7, "counterValue": 0.5, "defaultTacticalTags": [] },
+          { "championId": "Smolder", "tier": "BACKUP", "wins": 1, "games": 2, "counterValue": 0.35, "defaultTacticalTags": [] }
+        ]
+      },
+      {
+        "id": "apx-sup",
+        "handle": "Marrow",
+        "role": "SUP",
+        "pool": [
+          { "championId": "Leona", "tier": "COMFORT", "wins": 7, "games": 9, "counterValue": 0.6, "defaultTacticalTags": [] },
+          { "championId": "Lulu", "tier": "BACKUP", "wins": 2, "games": 4, "counterValue": 0.4, "defaultTacticalTags": [] },
+          { "championId": "Karma", "tier": "BACKUP", "wins": 1, "games": 3, "counterValue": 0.35, "defaultTacticalTags": [] }
+        ]
+      }
+    ]
+  },
+  "champions": [
+    { "id": "Aurora", "name": "Aurora", "pickRate": 0.3, "banRate": 0.2, "primaryTags": ["AP_DAMAGE", "PICK"], "secondaryTags": ["LANE_PRESSURE"] },
+    { "id": "Ornn", "name": "Ornn", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["FRONTLINE", "ENGAGE"], "secondaryTags": [] },
+    { "id": "Poppy", "name": "Poppy", "pickRate": 0.2, "banRate": 0.15, "primaryTags": ["FRONTLINE", "PEEL"], "secondaryTags": ["ENGAGE"] },
+    { "id": "MonkeyKing", "name": "Wukong", "pickRate": 0.35, "banRate": 0.2, "primaryTags": ["ENGAGE", "AD_DAMAGE"], "secondaryTags": ["FRONTLINE"] },
+    { "id": "JarvanIV", "name": "Jarvan IV", "pickRate": 0.3, "banRate": 0.15, "primaryTags": ["ENGAGE", "PICK"], "secondaryTags": ["FRONTLINE"] },
+    { "id": "Azir", "name": "Azir", "pickRate": 0.35, "banRate": 0.35, "primaryTags": ["SCALING", "AP_DAMAGE"], "secondaryTags": ["LANE_PRESSURE"] },
+    { "id": "Hwei", "name": "Hwei", "pickRate": 0.3, "banRate": 0.25, "primaryTags": ["AP_DAMAGE", "PICK"], "secondaryTags": ["SCALING"] },
+    { "id": "Viktor", "name": "Viktor", "pickRate": 0.2, "banRate": 0.1, "primaryTags": ["SCALING", "AP_DAMAGE"], "secondaryTags": [] },
+    { "id": "Xayah", "name": "Xayah", "pickRate": 0.35, "banRate": 0.15, "primaryTags": ["AD_DAMAGE", "PEEL"], "secondaryTags": [] },
+    { "id": "Lucian", "name": "Lucian", "pickRate": 0.3, "banRate": 0.15, "primaryTags": ["AD_DAMAGE", "LANE_PRESSURE"], "secondaryTags": [] },
+    { "id": "Draven", "name": "Draven", "pickRate": 0.1, "banRate": 0.1, "primaryTags": ["LANE_PRESSURE", "AD_DAMAGE"], "secondaryTags": [] },
+    { "id": "Thresh", "name": "Thresh", "pickRate": 0.3, "banRate": 0.15, "primaryTags": ["PICK", "PEEL"], "secondaryTags": ["ENGAGE"] },
+    { "id": "Nami", "name": "Nami", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["PEEL", "LANE_PRESSURE"], "secondaryTags": ["ENGAGE"] },
+    { "id": "Jayce", "name": "Jayce", "pickRate": 0.3, "banRate": 0.2, "primaryTags": ["LANE_PRESSURE", "AD_DAMAGE"], "secondaryTags": [] },
+    { "id": "Gwen", "name": "Gwen", "pickRate": 0.25, "banRate": 0.2, "primaryTags": ["AP_DAMAGE", "SCALING"], "secondaryTags": ["FRONTLINE"] },
+    { "id": "Camille", "name": "Camille", "pickRate": 0.2, "banRate": 0.1, "primaryTags": ["PICK"], "secondaryTags": ["LANE_PRESSURE"] },
+    { "id": "LeeSin", "name": "Lee Sin", "pickRate": 0.45, "banRate": 0.3, "primaryTags": ["PICK", "LANE_PRESSURE"], "secondaryTags": ["ENGAGE"] },
+    { "id": "Nidalee", "name": "Nidalee", "pickRate": 0.25, "banRate": 0.15, "primaryTags": ["LANE_PRESSURE", "PICK"], "secondaryTags": ["AP_DAMAGE"] },
+    { "id": "Graves", "name": "Graves", "pickRate": 0.2, "banRate": 0.1, "primaryTags": ["AD_DAMAGE"], "secondaryTags": ["LANE_PRESSURE"] },
+    { "id": "Leblanc", "name": "LeBlanc", "pickRate": 0.3, "banRate": 0.2, "primaryTags": ["PICK", "AP_DAMAGE"], "secondaryTags": [] },
+    { "id": "Sylas", "name": "Sylas", "pickRate": 0.35, "banRate": 0.2, "primaryTags": ["AP_DAMAGE"], "secondaryTags": ["ENGAGE"] },
+    { "id": "Cassiopeia", "name": "Cassiopeia", "pickRate": 0.15, "banRate": 0.05, "primaryTags": ["SCALING", "AP_DAMAGE"], "secondaryTags": [] },
+    { "id": "Zeri", "name": "Zeri", "pickRate": 0.35, "banRate": 0.2, "primaryTags": ["SCALING", "AD_DAMAGE"], "secondaryTags": [] },
+    { "id": "Caitlyn", "name": "Caitlyn", "pickRate": 0.35, "banRate": 0.1, "primaryTags": ["LANE_PRESSURE", "AD_DAMAGE"], "secondaryTags": [] },
+    { "id": "Smolder", "name": "Smolder", "pickRate": 0.2, "banRate": 0.05, "primaryTags": ["SCALING"], "secondaryTags": [] },
+    { "id": "Leona", "name": "Leona", "pickRate": 0.4, "banRate": 0.2, "primaryTags": ["ENGAGE", "FRONTLINE"], "secondaryTags": [] },
+    { "id": "Lulu", "name": "Lulu", "pickRate": 0.25, "banRate": 0.1, "primaryTags": ["PEEL"], "secondaryTags": ["SCALING"] },
+    { "id": "Karma", "name": "Karma", "pickRate": 0.2, "banRate": 0.1, "primaryTags": ["LANE_PRESSURE", "PEEL"], "secondaryTags": [] },
+
+    { "id": "KSante", "name": "K'Sante", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["FRONTLINE", "AD_DAMAGE"], "secondaryTags": ["PEEL"] },
+    { "id": "Vi", "name": "Vi", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["ENGAGE", "PICK"], "secondaryTags": [] },
+    { "id": "Orianna", "name": "Orianna", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["AP_DAMAGE", "SCALING"], "secondaryTags": ["ENGAGE"] },
+    { "id": "Varus", "name": "Varus", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["AD_DAMAGE", "PICK"], "secondaryTags": ["LANE_PRESSURE"] },
+    { "id": "Rell", "name": "Rell", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["ENGAGE", "FRONTLINE"], "secondaryTags": [] },
+    { "id": "Rumble", "name": "Rumble", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["AP_DAMAGE", "LANE_PRESSURE"], "secondaryTags": ["FRONTLINE"] },
+    { "id": "Sejuani", "name": "Sejuani", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["ENGAGE", "FRONTLINE"], "secondaryTags": [] },
+    { "id": "Taliyah", "name": "Taliyah", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["AP_DAMAGE", "PICK"], "secondaryTags": ["LANE_PRESSURE"] },
+    { "id": "Kalista", "name": "Kalista", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["AD_DAMAGE", "LANE_PRESSURE"], "secondaryTags": ["PICK"] },
+    { "id": "Nautilus", "name": "Nautilus", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["ENGAGE", "FRONTLINE"], "secondaryTags": ["PICK"] },
+    { "id": "Gnar", "name": "Gnar", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["FRONTLINE", "LANE_PRESSURE"], "secondaryTags": ["ENGAGE"] },
+    { "id": "Maokai", "name": "Maokai", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["FRONTLINE", "ENGAGE"], "secondaryTags": ["PEEL"] },
+    { "id": "Ahri", "name": "Ahri", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["AP_DAMAGE", "PICK"], "secondaryTags": ["LANE_PRESSURE"] },
+    { "id": "Jinx", "name": "Jinx", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["AD_DAMAGE", "SCALING"], "secondaryTags": [] },
+    { "id": "Braum", "name": "Braum", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["PEEL", "FRONTLINE"], "secondaryTags": [] },
+    { "id": "Renekton", "name": "Renekton", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["AD_DAMAGE", "LANE_PRESSURE"], "secondaryTags": ["FRONTLINE"] },
+    { "id": "Skarner", "name": "Skarner", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["ENGAGE", "FRONTLINE"], "secondaryTags": ["PICK"] },
+    { "id": "Corki", "name": "Corki", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["AD_DAMAGE", "LANE_PRESSURE"], "secondaryTags": ["AP_DAMAGE"] },
+    { "id": "Kaisa", "name": "Kai'Sa", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["AD_DAMAGE", "SCALING"], "secondaryTags": ["PICK"] },
+    { "id": "Alistar", "name": "Alistar", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["ENGAGE", "FRONTLINE"], "secondaryTags": ["PEEL"] },
+    { "id": "Jax", "name": "Jax", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["AD_DAMAGE", "SCALING"], "secondaryTags": ["FRONTLINE"] },
+    { "id": "XinZhao", "name": "Xin Zhao", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["ENGAGE", "AD_DAMAGE"], "secondaryTags": [] },
+    { "id": "Syndra", "name": "Syndra", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["AP_DAMAGE", "PICK"], "secondaryTags": ["SCALING"] },
+    { "id": "Ezreal", "name": "Ezreal", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["AD_DAMAGE", "LANE_PRESSURE"], "secondaryTags": [] },
+    { "id": "Renata", "name": "Renata Glasc", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["PEEL", "PICK"], "secondaryTags": [] },
+    { "id": "Aatrox", "name": "Aatrox", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["AD_DAMAGE", "LANE_PRESSURE"], "secondaryTags": ["FRONTLINE"] },
+    { "id": "Viego", "name": "Viego", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["AD_DAMAGE", "PICK"], "secondaryTags": ["SCALING"] },
+    { "id": "Yone", "name": "Yone", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["AD_DAMAGE", "SCALING"], "secondaryTags": ["FRONTLINE"] },
+    { "id": "Ashe", "name": "Ashe", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["AD_DAMAGE", "PICK"], "secondaryTags": ["LANE_PRESSURE"] },
+    { "id": "Rakan", "name": "Rakan", "pickRate": 0.3, "banRate": 0.1, "primaryTags": ["ENGAGE", "PEEL"], "secondaryTags": [] }
+  ],
+  "completedGames": [
+    {
+      "gameNumber": 1,
+      "winner": "BLUE",
+      "bluePicks": ["KSante", "Vi", "Orianna", "Varus", "Rell"],
+      "redPicks": ["Rumble", "Sejuani", "Taliyah", "Kalista", "Nautilus"],
+      "bans": []
+    },
+    {
+      "gameNumber": 2,
+      "winner": "RED",
+      "bluePicks": ["Gnar", "Maokai", "Ahri", "Jinx", "Braum"],
+      "redPicks": ["Renekton", "Skarner", "Corki", "Kaisa", "Alistar"],
+      "bans": []
+    },
+    {
+      "gameNumber": 3,
+      "winner": "BLUE",
+      "bluePicks": ["Jax", "XinZhao", "Syndra", "Ezreal", "Renata"],
+      "redPicks": ["Aatrox", "Viego", "Yone", "Ashe", "Rakan"],
+      "bans": []
+    }
+  ],
+  "currentBans": []
+}
