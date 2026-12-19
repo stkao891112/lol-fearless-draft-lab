@@ -1,0 +1,88 @@
+/* Coach Prep Sheet 列印樣式（docs/02 §5.4）。由 PrepSheet.tsx import。 */
+
+@page {
+  size: auto;
+  margin: 12mm;
+}
+
+/* 長字串（英雄名＋理由）必須能換行，不能撐爆版面 */
+.prep-sheet {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.prep-sheet table {
+  border-collapse: collapse;
+}
+
+.prep-sheet th,
+.prep-sheet td {
+  border: 1px solid var(--color-line);
+  padding: 2px 4px;
+  vertical-align: top;
+}
+
+.prep-band {
+  border: 1px solid currentColor;
+  padding: 0 3px;
+}
+
+@media print {
+  /* 蓋掉 App 外層的 bg-bg text-text 與 h-screen overflow-hidden */
+  html,
+  body,
+  main,
+  #root {
+    background: #fff !important;
+    color: #000 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .prep-sheet {
+    width: 191mm;
+    max-width: 191mm;
+    margin: 0 auto;
+    padding: 0;
+    color: #000 !important;
+    font-size: 8.5pt;
+    line-height: 1.25;
+  }
+
+  .prep-sheet * {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* 工具列與所有按鈕在列印時隱藏 */
+  .prep-toolbar,
+  .prep-sheet button,
+  .prep-dialog {
+    display: none !important;
+  }
+
+  .prep-sheet th,
+  .prep-sheet td {
+    border: 1px solid #000;
+    padding: 1px 3px;
+  }
+
+  .prep-band {
+    border: 1px solid #000;
+  }
+
+  .prep-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .prep-notes-line {
+    border-bottom: 1px solid #000;
+  }
+
+  .prep-disclaimer {
+    font-size: 6.5pt;
+  }
+}

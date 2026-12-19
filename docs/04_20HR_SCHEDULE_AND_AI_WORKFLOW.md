@@ -51,9 +51,9 @@
 
 ### Block 06（H11–H12）：90-Second War Room ＋ Coach Prep Sheet
 
-- [ ] `WarRoom`：90 秒計時器（`Space`／`R`、30 秒琥珀、10 秒紅色脈動）＋三巨卡選取邏輯（docs/02 §5.3）
-- [ ] `PrepSheet`：7 區塊（docs/02 §5.4）＋ `@media print` 白底＋ `Copy Markdown`（含 fallback textarea）
-- [ ] **檢查點：** Chrome 列印預覽 A4 ＋ Letter 都是 1 頁；War Room 在 1280×720 不捲動
+- [x] `WarRoom`：90 秒計時器（`Space`／`R`、30 秒琥珀、10 秒紅色脈動）＋三巨卡選取邏輯（docs/02 §5.3）
+- [x] `PrepSheet`：7 區塊（docs/02 §5.4）＋ `@media print` 白底＋ `Copy Markdown`（含 fallback textarea）
+- [x] **檢查點：** Chrome 列印預覽 A4 ＋ Letter 都是 1 頁；War Room 在 1280×720 不捲動
 
 ### Block 07（H13–H14）：**[P0 凍結線]** GRID 離線腳本＋合規檢查＋首次部署
 
