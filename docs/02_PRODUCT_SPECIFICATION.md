@@ -613,7 +613,7 @@ Ban 方案（`2:1`）：A = Ban Leona（81.26）、B = Ban Lee Sin（72.30）→
 | 卡片 | 選取邏輯 |
 |---|---|
 | `1. BAN THIS` | Ban 清單第 1 名（`MUST_BAN` 優先） |
-| `2. HOLD / UNLOCK THIS` | 有 `HOLD_FOR_LATER` → 顯示 DraftDebt 最高者為 `HOLD`，並附 `Play instead:` NetPickScore 最高的 `PLAY_NOW`；無 HOLD → 顯示 NetPickScore 最高的 `PLAY_NOW`，若其分層為 `SIGNATURE` 標題為 `UNLOCK`，否則為 `PLAY`。若無任何 PLAY_NOW 候選（全為 CONDITIONAL），則 fallback 取 NetPickScore 最高的 CONDITIONAL 英雄並標註 (Best Conditional)；若全數被 IGNORE 則顯示 No active pick candidates。 |
+| `2. HOLD / UNLOCK THIS` | 有 `HOLD_FOR_LATER` → 顯示 DraftDebt 最高者為 `HOLD`，並附 `Play instead:` NetPickScore 最高的 `PLAY_NOW`；無 HOLD → 顯示 NetPickScore 最高的 `PLAY_NOW`，若其為 `SIGNATURE` **且**同資料同覆寫在 `0:0` 為 `HOLD_FOR_LATER`（即 headline 採翻轉 Unlock 模板）標題為 `UNLOCK`，否則為 `PLAY`（2026-12-19 使用者裁定：標題與 headline 一致）。若無任何 PLAY_NOW 候選（全為 CONDITIONAL），則 fallback 取 NetPickScore 最高的 CONDITIONAL 英雄並標註 (Best Conditional)；若全數被 IGNORE 則顯示 No active pick candidates。 |
 | `3. PROTECT THIS PLAYER` | 我方 Bottleneck Player；理由用 Protect 模板 |
 
 - 計時器：預設 90 秒，`Space` 開始／暫停、`R` 重置；剩 30 秒變琥珀、剩 10 秒變紅並每秒脈動；歸零顯示 `TIME — LOCK YOUR DECISION`，不自動做任何事。
