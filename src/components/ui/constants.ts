@@ -39,3 +39,41 @@ export const SIDE_META: Record<Side, { text: string; border: string; bg: string 
   BLUE: { text: "text-blue-side", border: "border-blue-side", bg: "bg-blue-side/10" },
   RED:  { text: "text-red-side",  border: "border-red-side",  bg: "bg-red-side/10" },
 };
+
+// ── Block 08 T0 合約：ChampionToken（Data Dragon 頭像＋SVG 備援） ──
+import type { FunctionTag, Role } from "../../data/schema";
+
+/** Data Dragon 版本固定寫死（錄影穩定；2026-12-19 最新正式版） */
+export const DDRAGON_VERSION = "16.24.1";
+
+/** Data Dragon 英雄方形頭像 URL；id 為 Data Dragon key（例如 "JarvanIV"） */
+export function ddragonSquareUrl(championId: string): string {
+  return `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${championId}.png`;
+}
+
+/** SVG 備援縮寫：取顯示名英文字母前 3 個、全大寫（"Jarvan IV" → "JAR"、"K'Sante" → "KSA"） */
+export function tokenAbbr(name: string): string {
+  return name.replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase();
+}
+
+/** SVG 外環顏色 = 位置（列印也要清楚，選高對比色） */
+export const ROLE_RING: Record<Role, string> = {
+  TOP: "#EF4444", JGL: "#22C55E", MID: "#3B82F6", BOT: "#F59E0B", SUP: "#A855F7",
+};
+
+/** SVG 角落主功能圖示（primaryTags[0]），純文字字元，不需字型檔 */
+export const TAG_GLYPH: Record<FunctionTag, string> = {
+  ENGAGE: "⚔", FRONTLINE: "▣", AP_DAMAGE: "✦", AD_DAMAGE: "➶",
+  SCALING: "↗", PEEL: "✚", PICK: "◎", LANE_PRESSURE: "»",
+};
+
+/** ChampionToken props（T3 實作；整合時主管替換 TokenAvatar 呼叫點） */
+export interface ChampionTokenProps {
+  championId: string;
+  name: string;
+  role?: Role;
+  primaryTag?: FunctionTag;
+  size?: number;          // px，預設 28
+  /** true = 直接畫 SVG（列印頁使用） */
+  forceSvg?: boolean;
+}
