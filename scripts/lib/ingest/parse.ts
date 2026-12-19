@@ -38,8 +38,11 @@ export function parseGameLine(line: string, lineNo: number): RawGameLine | null 
     if (!isObj(v)) throw new Error("line is not a JSON object");
     const n = v.gameNumber;
     if (typeof n !== "number" || !Number.isInteger(n) || n < 1 || n > 5) throw new Error("gameNumber must be integer 1-5");
-    const startedAt = str(v, "startedAt", "game");
-    if (Number.isNaN(Date.parse(startedAt))) throw new Error("startedAt is not a valid date");
+    const rawStart = str(v, "startedAt", "game");
+    // 只接受 ISO 8601（YYYY-MM-DDThh:mm…），並正規化為 UTC，讓 since 過濾與排序可用字串比較
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(rawStart) || Number.isNaN(Date.parse(rawStart)))
+      throw new Error(`startedAt must be ISO 8601 datetime: ${rawStart}`);
+    const startedAt = new Date(rawStart).toISOString();
     if (!Array.isArray(v.teams) || v.teams.length !== 2) throw new Error("teams must have 2 entries");
     return {
       seriesId: str(v, "seriesId", "game"), gameNumber: n, startedAt,

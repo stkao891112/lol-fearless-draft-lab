@@ -19,21 +19,26 @@ async function main() {
   const args = process.argv.slice(2);
   const positional: string[] = [];
   const flags = new Map<string, string>();
+  const KNOWN = new Set(["--team-a", "--team-b", "--since", "--format", "--series-id"]);
   for (let i = 0; i < args.length; i++) {
     const a = args[i]!;
     if (a.startsWith("--")) {
-      const v = args[i + 1];
-      if (v === undefined || v.startsWith("--")) fail(`missing value for ${a}\n${USAGE}`);
-      flags.set(a, v);
-      i++;
+      const eq = a.indexOf("=");
+      const name = eq >= 0 ? a.slice(0, eq) : a;
+      if (!KNOWN.has(name)) fail(`unknown option ${name}\n${USAGE}`);
+      const v = eq >= 0 ? a.slice(eq + 1) : args[++i];
+      if (v === undefined || v === "" || v.startsWith("--")) fail(`missing value for ${name}\n${USAGE}`);
+      flags.set(name, v);
     } else positional.push(a);
   }
+  if (positional.length > 2) fail(`unexpected argument ${positional[2]}\n${USAGE}`);
   const [input, output] = positional;
   const teamA = flags.get("--team-a");
   const teamB = flags.get("--team-b");
   if (input === undefined || output === undefined || teamA === undefined || teamB === undefined) fail(USAGE);
   const since = flags.get("--since");
-  if (since !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(since)) fail("--since must be YYYY-MM-DD");
+  if (since !== undefined && !(/^\d{4}-\d{2}-\d{2}$/.test(since) && new Date(`${since}T00:00:00Z`).toISOString().startsWith(since)))
+    fail("--since must be a real date YYYY-MM-DD");
   const format = SeriesFormatSchema.safeParse(flags.get("--format") ?? "BO5");
   if (!format.success) fail("--format must be BO5 or BO3");
 

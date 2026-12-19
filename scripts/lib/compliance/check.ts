@@ -26,8 +26,8 @@ export function checkCompliance(input: ComplianceInput): Violation[] {
   for (const path of input.files) {
     const lower = path.toLowerCase();
     if (FORBIDDEN_EXT.some((e) => lower.endsWith(e))) out.push({ rule: "forbidden-extension", path });
-    if (path.startsWith("data/raw/")) out.push({ rule: "forbidden-path", path });
-    if (path.startsWith("src/data/") && input.sizeOf(path) > MAX_DATA_BYTES) out.push({ rule: "file-size", path });
+    if (lower.startsWith("data/raw/")) out.push({ rule: "forbidden-path", path });
+    if (lower.startsWith("src/data/") && input.sizeOf(path) > MAX_DATA_BYTES) out.push({ rule: "file-size", path });
 
     let text: string | null;
     try { text = input.readText(path); } catch { text = null; }

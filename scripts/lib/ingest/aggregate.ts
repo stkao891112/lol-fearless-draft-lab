@@ -38,12 +38,15 @@ function buildTeam(teamId: string, side: Side, games: RawGameLine[], tags: Champ
   if (latest.tag.length > 4) throw new Error(`team ${teamId}: tag "${latest.tag}" exceeds 4 characters`);
 
   // 該隊每個位置出場最多的選手
+  const chosen = new Set<string>();
   const players = ROLES.map((role) => {
     const count = new Map<string, number>();
-    for (const r of rows) for (const p of r.team.players) if (p.role === role) count.set(p.id, (count.get(p.id) ?? 0) + 1);
+    for (const r of rows) for (const p of r.team.players)
+      if (p.role === role && !chosen.has(p.id)) count.set(p.id, (count.get(p.id) ?? 0) + 1);
     const ranked = [...count.entries()].sort((a, b) => b[1] - a[1] || byStr(a[0], b[0]));
     const pick = ranked[0];
     if (pick === undefined) throw new Error(`team ${teamId}: no player for role ${role}`);
+    chosen.add(pick[0]);
     return { role, playerId: pick[0] };
   });
 

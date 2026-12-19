@@ -28,3 +28,10 @@ describe("checkCompliance 補充", () => {
     expect(v).toEqual([]);
   });
 });
+
+describe("審查修正：路徑大小寫", () => {
+  it("Data/Raw/、SRC/DATA/ 也要抓", () => {
+    expect(run({ "Data/Raw/x.txt": "", "SRC/DATA/big.json": "{}" }, { "SRC/DATA/big.json": 600000 }))
+      .toEqual(["forbidden-path:Data/Raw/x.txt", "file-size:SRC/DATA/big.json"]);
+  });
+});
