@@ -1,5 +1,6 @@
 // Block 05 T0：selectChampion action（開／關 Evidence Card），不持久化
 import { describe, expect, it } from "vitest";
+import demo from "../data/demo-bo5-game4.json";
 import { PERSIST_KEY } from "./types";
 import { createDraftStore } from "./useDraftStore";
 
@@ -36,6 +37,13 @@ describe("selectChampion", () => {
     const store = createDraftStore(memStorage());
     store.getState().selectChampion({ side: "BLUE", championId: "Azir" });
     store.getState().resetDemo();
+    expect(store.getState().selectedChampion).toBeNull();
+  });
+
+  it("importDataset 成功後清掉 selectedChampion", () => {
+    const store = createDraftStore(memStorage());
+    store.getState().selectChampion({ side: "BLUE", championId: "Azir" });
+    expect(store.getState().importDataset(demo).ok).toBe(true);
     expect(store.getState().selectedChampion).toBeNull();
   });
 });

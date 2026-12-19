@@ -10,8 +10,10 @@ export function ToastHost() {
 
   useEffect(() => {
     for (const t of toasts) {
-      if (t.kind === "warning") toast.warning(t.message, { id: t.id });
-      else toast(t.message, { id: t.id });
+      // 字串命名空間：避免與其他元件 toast()（sonner 自動數字 id）撞號而互相覆蓋
+      const id = `store-${t.id}`;
+      if (t.kind === "warning") toast.warning(t.message, { id });
+      else toast(t.message, { id });
       dismissToast(t.id);
     }
   }, [toasts, dismissToast]);

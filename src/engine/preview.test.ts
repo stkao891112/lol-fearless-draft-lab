@@ -34,4 +34,13 @@ describe("previewRedAfterBan（Block 05 T0）", () => {
     const p = previewRedAfterBan(DEMO_DATASET, undefined, "__none__");
     for (const tag of FUNCTION_TAGS) expect(p.coverage[tag]).toBeCloseTo(series.red.coverage[tag], 9);
   });
+
+  it("帶 RED 覆寫（IGNORE 覆蓋照算）時與 evaluateSeries 一致", () => {
+    const ov = { BLUE: {}, RED: { LeeSin: { status: "IGNORE" as const, tags: [] }, Jayce: { status: "COMFORT" as const, tags: [] } } };
+    const base = evaluateSeries(DEMO_DATASET, "2:1", ov);
+    const none = previewRedAfterBan(DEMO_DATASET, ov, "__none__");
+    for (const tag of FUNCTION_TAGS) expect(none.coverage[tag]).toBeCloseTo(base.red.coverage[tag], 9);
+    const afterLee = previewRedAfterBan(DEMO_DATASET, ov, "LeeSin");
+    expect(afterLee.coverage.ENGAGE).toBeLessThan(base.red.coverage.ENGAGE);
+  });
 });

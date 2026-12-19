@@ -2,7 +2,10 @@
 // 燈號一律「顏色＋文字＋圖示」三重編碼（§5.1）：SignalBadge 與本檔的 ⚑BAIT／#rank 皆含文字。
 import type { Side } from "../../data/schema";
 import type { EvaluatedChampion } from "../../engine/types";
+import { useDraftStore } from "../../store/useDraftStore";
+import { useOverrideTrigger } from "../override/useOverrideTrigger";
 import { SampleTag, SignalBadge, TierBadge, TokenAvatar } from "../ui/Badges";
+import { useOpenOverride } from "../ui/overrideContext";
 
 interface ChampionCardProps {
   side: Side;
@@ -19,14 +22,23 @@ export function ChampionCard({ side, champion, displayName, games }: ChampionCar
   const score = champion.decision === "HOLD_FOR_LATER"
     ? champion.draftDebt
     : champion.netPickScore;
+  const selectChampion = useDraftStore(s => s.selectChampion);
+  const openOverride = useOpenOverride();
+  const trigger = useOverrideTrigger(side, champion.championId, openOverride);
 
   return (
+    <span className="flex min-w-0 max-w-full items-stretch rounded border border-line bg-bg hover:border-muted">
     <button
       type="button"
       onClick={() => {
-        // Block 05：開 Evidence Card
+        if (trigger.consumeClick()) return; // 長按已開 Override，不再開 Evidence Card
+        selectChampion({ side, championId: champion.championId });
       }}
-      className="flex min-w-0 max-w-full items-center gap-1.5 rounded border border-line bg-bg px-1.5 py-1 text-left hover:border-muted"
+      onContextMenu={trigger.onContextMenu}
+      onPointerDown={trigger.onPointerDown}
+      onPointerUp={trigger.onPointerUp}
+      onPointerLeave={trigger.onPointerLeave}
+      className="flex min-w-0 items-center gap-1.5 px-1.5 py-1 text-left"
     >
       <TokenAvatar name={displayName} tier={champion.effectiveTier} size={24} />
       <span className="min-w-0 truncate text-xs font-medium text-text">{displayName}</span>
@@ -46,5 +58,17 @@ export function ChampionCard({ side, champion, displayName, games }: ChampionCar
         </span>
       )}
     </button>
+    <button
+      type="button"
+      aria-label={`Override ${displayName}`}
+      onClick={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        openOverride({ side, championId: champion.championId, x: r.left, y: r.bottom });
+      }}
+      className="shrink-0 border-l border-line px-1 text-xs text-muted hover:text-text"
+    >
+      ⋯
+    </button>
+    </span>
   );
 }

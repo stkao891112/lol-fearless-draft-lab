@@ -43,11 +43,11 @@
 
 ### Block 05（H09–H10）：主戰情室 UI 核心區
 
-- [ ] `BanBoard`（排行＋分數條＋DOUBLE BANKRUPTCY 紅警＋Bait Watch 列）
-- [ ] `FunctionMatrix`（8 列 × SMB／APX，hover Ban 列時預覽 after）
-- [ ] `EvidenceCard` 側欄（4 區塊，`Esc` 關閉）
-- [ ] `OverridePopover`（右鍵／長按／`⋯` 按鈕；依陣營隱藏不適用選項）
-- [ ] **檢查點：** 依 docs/03 §2 段落 B、C 手動走一次，畫面數字與黃金表一致
+- [x] `BanBoard`（排行＋分數條＋DOUBLE BANKRUPTCY 紅警＋Bait Watch 列）
+- [x] `FunctionMatrix`（8 列 × SMB／APX，hover Ban 列時預覽 after）
+- [x] `EvidenceCard` 側欄（4 區塊，`Esc` 關閉）
+- [x] `OverridePopover`（右鍵／長按／`⋯` 按鈕；依陣營隱藏不適用選項）
+- [x] **檢查點：** 依 docs/03 §2 段落 B、C 手動走一次，畫面數字與黃金表一致
 
 ### Block 06（H11–H12）：90-Second War Room ＋ Coach Prep Sheet
 
