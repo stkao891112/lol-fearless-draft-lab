@@ -75,10 +75,10 @@
 
 ### Block 09（H17–H18）：英文 README 定稿＋`AI_SHOWCASE.md`＋全瀏覽器／列印 QA
 
-- [ ] README 英文化：Live URL、影片連結（先留位）、Quick Start、Architecture、Formula 摘要（連 docs/02）、Compliance、Riot 聲明
-- [ ] `AI_SHOWCASE.md`：依本文件 §4 五段式，插入 Block 01～08 累積的截圖
-- [ ] QA：Chrome／Edge／Firefox／Safari（或 iPad Safari）＋列印預覽＋斷網（SVG 降級）＋`localStorage` 清除後重開
-- [ ] 加 `LICENSE`（MIT）
+- [x] README 英文化：Live URL、影片連結（先留位）、Quick Start、Architecture、Formula 摘要（連 docs/02）、Compliance、Riot 聲明
+- [x] `AI_SHOWCASE.md`：依本文件 §4 五段式，插入 Block 01～08 累積的截圖
+- [x] QA：Chrome／Edge 自動化 10 項全過；WebKit 桌面＋iPhone 模擬可顯示（手機版面擠，已列 README 限制）；Firefox 自動化環境無法啟動，待人工確認；列印＋斷網＋`localStorage` 清除已驗
+- [x] 加 `LICENSE`（MIT）
 
 ### Block 10（H19–H20）：錄影、剪輯、上傳、送出 Devpost
 
@@ -92,15 +92,15 @@
 
 | Block | 日期 | 開始 | 結束 | 實際時數 | 累計 | 交接一行（下次從哪裡開始） |
 |---|---|---|---|---|---|---|
-| 01 | | | | | | |
-| 02 | 12/19 | | | | | 引擎 10 模組＋`evaluateSeries` 完成，253 測試全綠（黃金 115 筆）；§3.8 已校正 8 筆 `.xx5` 與 Regret 41.98。下次：Block 03 `useDraftStore`（MUST_BAN↔BAN_BAIT 互斥在 store 層實作）＋`reasons.ts` |
-| 03 | | | | | | |
-| 04 | | | | | | |
-| 05 | | | | | | |
-| 06 | | | | | | |
-| 07 | | | | | | |
-| 08 | | | | | | |
-| 09 | | | | | | |
+| 01 | 12/19 | 未記錄 | 13:22 | 未記錄 | — | 鷹架＋Schema＋Demo 資料（commit `daed2a8`；開始時間未記錄） |
+| 02 | 12/19 | 13:22（推估） | 13:37 | 0.25h（commit 推估） | — | 引擎 10 模組＋`evaluateSeries` 完成，253 測試全綠（黃金 115 筆）；§3.8 已校正 8 筆 `.xx5` 與 Regret 41.98。下次：Block 03 `useDraftStore`（MUST_BAN↔BAN_BAIT 互斥在 store 層實作）＋`reasons.ts` |
+| 03 | 12/19 | 13:48 | 14:21 | 0.55h | — | store＋reasons 引擎（`8a1fa9f`） |
+| 04 | 12/19 | 14:43 | 14:59 | 0.27h | — | 主戰情室上半部 |
+| 05 | 12/19 | 19:40 | 20:04 | 0.40h | — | Tactical Core（`1fd024e`） |
+| 06 | 12/19 | 20:13 | 20:30 | 0.28h | — | War Room＋Prep Sheet |
+| 07 | 12/19 | 20:39 | 21:32 | 0.88h | — | P0 凍結＋首次部署 |
+| 08 | 12/19 | 21:56 | 22:17 | 0.35h | ≈3.0h（02～08，01 未記錄） | Regret＋Import＋ChampionToken（`b52de6c`） |
+| 09 | 12/19 | 22:47 | 23:50 | 1.05h | ≈4.0h（01 未記錄） | 英文 README＋zh-TW、AI_SHOWCASE、LICENSE、匯入 3 項補強、QA。下次：Block 10 錄影＋手動補截圖 |
 | 10 | | | | | | |
 
 > 累計若在 Block 07 結束時 > 15h：Block 08 整段取消，直接進 Block 09。累計 ≥ 19h 時立刻開始錄影，不再改程式。

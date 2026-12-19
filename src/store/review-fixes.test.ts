@@ -20,17 +20,17 @@ const validState = () => ({
 });
 
 describe("B1：BO3 比分相容", () => {
-  it("匯入 BO3 時 2:1 不適用 → 比分改 0:0，selector 不拋錯", () => {
+  it("匯入 BO3 時 2:1 不適用 → 比分改為推導值 1:1，selector 不拋錯", () => {
     const store = createDraftStore();
     expect(store.getState().importDataset(BO3)).toEqual({ ok: true });
-    expect(store.getState().scoreState).toBe("0:0");
+    expect(store.getState().scoreState).toBe("1:1");
     expect(() => computeFromState(store.getState())).not.toThrow();
   });
   it("BO3 下 setScore(\"2:1\") 不變更；setScore(\"1:0\") 可用", () => {
     const store = createDraftStore();
     store.getState().importDataset(BO3);
     store.getState().setScore("2:1");
-    expect(store.getState().scoreState).toBe("0:0");
+    expect(store.getState().scoreState).toBe("1:1");
     store.getState().setScore("1:0");
     expect(store.getState().scoreState).toBe("1:0");
   });

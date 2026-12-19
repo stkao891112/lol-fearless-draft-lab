@@ -48,6 +48,11 @@ export const PersistedStateSchema = z
       ctx.addIssue({ code: "custom", message: "isImported=true 時必須有 dataset" });
     }
     const dataset = v.isImported && v.dataset !== undefined ? v.dataset : DEMO_DATASET;
+    dataset.completedGames.forEach((g, i) => {
+      if (g.gameNumber !== i + 1) {
+        ctx.addIssue({ code: "custom", message: `completedGames.${i}.gameNumber: expected ${i + 1}, got ${g.gameNumber}` });
+      }
+    });
     if (!isScoreValidFor(dataset, v.scoreState)) {
       ctx.addIssue({ code: "custom", message: `比分 ${v.scoreState} 不適用 ${dataset.format}` });
     }
@@ -257,6 +262,12 @@ export function createDraftStore(storage?: StateStorage) {
             if (wins.BLUE >= winsNeeded || wins.RED >= winsNeeded) {
               semantic.push("completedGames: series already decided");
             }
+            // gameNumber 必須依陣列順序連續 1,2,3…（重複、跳號、亂序都擋）
+            data.completedGames.forEach((g, i) => {
+              if (g.gameNumber !== i + 1) {
+                semantic.push(`completedGames.${i}.gameNumber: expected ${i + 1}, got ${g.gameNumber}`);
+              }
+            });
             const locked = new Set(
               data.completedGames.flatMap((g) => [...g.bluePicks, ...g.redPicks]),
             );
@@ -281,14 +292,18 @@ export function createDraftStore(storage?: StateStorage) {
             }
             if (semantic.length > 0) return { ok: false, issues: semantic };
 
+            // 比分一律由已完成場次推導（ourTeam 固定 BLUE）；推導值不合法才 fallback "0:0"
+            const derived = ScoreStateSchema.safeParse(`${wins.BLUE}:${wins.RED}`);
+            const nextScore: ScoreState =
+              derived.success && isScoreValidFor(data, derived.data) ? derived.data : "0:0";
+
             set({
               dataset: data,
               overrides: defaults,
               isImported: true,
               selectedChampion: null,
               compare: { a: null, b: null, kind: "PICK" },
-              // 換成 BO3 資料時，目前比分若不適用就回到 0:0
-              scoreState: isScoreValidFor(data, get().scoreState) ? get().scoreState : "0:0",
+              scoreState: nextScore,
             });
             return { ok: true };
           },

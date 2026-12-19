@@ -31,7 +31,7 @@ describe("importDataset 語意驗證", () => {
     expect(store.getState().dataset.seriesId).toBe("demo-smb-apx-bo5");
   });
 
-  it("合法 BO3（前 2 場）成功，且不適用的比分回到 0:0", () => {
+  it("合法 BO3（前 2 場）成功，比分改為由已完成場次推導（1:1）", () => {
     const store = newStore();
     expect(store.getState().scoreState).toBe("2:1");
 
@@ -41,7 +41,7 @@ describe("importDataset 語意驗證", () => {
 
     const r = store.getState().importDataset(bo3);
     expect(r).toEqual({ ok: true });
-    expect(store.getState().scoreState).toBe("0:0");
+    expect(store.getState().scoreState).toBe("1:1");
   });
 
   it("規則 1：BO3 最多 2 場已完成場次", () => {

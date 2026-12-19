@@ -11,6 +11,9 @@ export interface ImportDialogProps {
 
 const MAX_LISTED = 5;
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export function ImportDialog({ open, onClose }: ImportDialogProps): JSX.Element | null {
   const [issues, setIssues] = useState<string[]>([]);
   // onClose 存 ref，避免 inline arrow 讓 effect 每次 render 重跑而清掉錯誤訊息
@@ -19,18 +22,37 @@ export function ImportDialog({ open, onClose }: ImportDialogProps): JSX.Element 
   // 每次選檔／關閉遞增；await 回來時序號不符就丟棄（連續上傳、讀檔中按 Cancel；DeepSeek B08 #3）
   const requestRef = useRef(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setIssues([]);
-    inputRef.current?.focus();
+    const focusables = (): HTMLElement[] =>
+      Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR) ?? []);
+    (focusables()[0] ?? inputRef.current)?.focus();
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { e.preventDefault(); onCloseRef.current(); }
+      if (e.key === "Escape") { e.preventDefault(); onCloseRef.current(); return; }
+      if (e.key !== "Tab") return;
+      const items = focusables();
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!first || !last) return;
+      const active = document.activeElement;
+      const inside = dialogRef.current?.contains(active) === true;
+      if (e.shiftKey) {
+        if (!inside || active === first) { e.preventDefault(); last.focus(); }
+      } else if (!inside || active === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       requestRef.current += 1;
+      previouslyFocused?.focus(); // 關閉後焦點回到開啟前的元素
     };
   }, [open]);
 
@@ -88,6 +110,7 @@ export function ImportDialog({ open, onClose }: ImportDialogProps): JSX.Element 
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg/80">
       <div
         role="dialog"
+        ref={dialogRef}
         aria-modal="true"
         aria-label="Import GRID Summary JSON"
         className="w-full max-w-lg rounded-lg border border-line bg-panel p-5 text-text"
