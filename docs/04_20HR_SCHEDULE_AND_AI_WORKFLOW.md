@@ -11,19 +11,19 @@
 
 ### Block 01（H01–H02）：專案鷹架、Zod Schema 與完整 Demo 資料
 
-- [ ] `npm create vite@latest . -- --template react-ts`；裝 `tailwindcss @tailwindcss/vite zustand zod lucide-react`、dev：`vitest tsx fzstd @types/node`
-- [ ] `tsconfig` 開 `strict`、`noUncheckedIndexedAccess`、`exactOptionalPropertyTypes`
-- [ ] `src/data/schema.ts` 照 docs/02 §2.2 完整實作
-- [ ] `src/data/demo-bo5-game4.json`：30 隻鎖定＋28 隻剩餘 meta＋雙方 10 位選手池（docs/03 §1）
-- [ ] `schema.test.ts`：Demo 通過 `parse`；複製一份把 G2 改成重複英雄 → 必須失敗
-- [ ] **檢查點：** Demo JSON 通過 Zod；`git status` 無 raw 檔
+- [x] `npm create vite@latest . -- --template react-ts`；裝 `tailwindcss @tailwindcss/vite zustand zod lucide-react`、dev：`vitest tsx fzstd @types/node`
+- [x] `tsconfig` 開 `strict`、`noUncheckedIndexedAccess`、`exactOptionalPropertyTypes`
+- [x] `src/data/schema.ts` 照 docs/02 §2.2 完整實作
+- [x] `src/data/demo-bo5-game4.json`：30 隻鎖定＋28 隻剩餘 meta＋雙方 10 位選手池（docs/03 §1）
+- [x] `schema.test.ts`：Demo 通過 `parse`；複製一份把 G2 改成重複英雄 → 必須失敗
+- [x] **檢查點：** Demo JSON 通過 Zod；`git status` 無 raw 檔
 
 ### Block 02（H03–H04）：純函數計分引擎＋ Vitest 黃金測資全綠
 
-- [ ] **先寫測試**：`golden.test.ts` 把 docs/02 §3.8.1～§3.8.6 全部數值寫成 `it.each`（Junie 生成 → 人工逐列對照）
-- [ ] `constants.ts`（權重表、BO3 映射、閾值）、`shrinkage.ts`、`coverage.ts`（含 Blast Radius）、`matching.ts`、`priority.ts`、`debt.ts`、`ban.ts`、`bottleneck.ts`
-- [ ] `evaluateSeries(dataset, scoreState, overrides): EvaluatedSeries` 單一入口
-- [ ] **檢查點（硬）：** 黃金測資 100% 通過。未通過不得進 Block 03 —— 寧可把 Block 03 的理由引擎延後，也不帶著錯誤數字做 UI
+- [x] **先寫測試**：`golden.test.ts` 把 docs/02 §3.8.1～§3.8.6 全部數值寫成 `it.each`（Junie 生成 → 人工逐列對照）
+- [x] `constants.ts`（權重表、BO3 映射、閾值）、`shrinkage.ts`、`coverage.ts`（含 Blast Radius）、`matching.ts`、`priority.ts`、`debt.ts`、`ban.ts`、`bottleneck.ts`
+- [x] `evaluateSeries(dataset, scoreState, overrides): EvaluatedSeries` 單一入口
+- [x] **檢查點（硬）：** 黃金測資 100% 通過。未通過不得進 Block 03 —— 寧可把 Block 03 的理由引擎延後，也不帶著錯誤數字做 UI
 
 ### Block 03（H05–H06）：Zustand 狀態庫＋決定論理由引擎
 
@@ -93,7 +93,7 @@
 | Block | 日期 | 開始 | 結束 | 實際時數 | 累計 | 交接一行（下次從哪裡開始） |
 |---|---|---|---|---|---|---|
 | 01 | | | | | | |
-| 02 | | | | | | |
+| 02 | 12/19 | | | | | 引擎 10 模組＋`evaluateSeries` 完成，253 測試全綠（黃金 115 筆）；§3.8 已校正 8 筆 `.xx5` 與 Regret 41.98。下次：Block 03 `useDraftStore`（MUST_BAN↔BAN_BAIT 互斥在 store 層實作）＋`reasons.ts` |
 | 03 | | | | | | |
 | 04 | | | | | | |
 | 05 | | | | | | |

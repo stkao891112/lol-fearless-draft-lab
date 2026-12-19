@@ -40,7 +40,9 @@ export const ChampionMetaSchema = z.object({
   primaryTags: z.array(FunctionTagSchema).min(1).max(3),
   secondaryTags: z.array(FunctionTagSchema).max(3).default([]),
 }).refine(c => c.primaryTags.every(t => !c.secondaryTags.includes(t)),
-  { message: "primaryTags 與 secondaryTags 不可重疊" });
+  { message: "primaryTags 與 secondaryTags 不可重疊" })
+  .refine(c => new Set(c.primaryTags).size === c.primaryTags.length && new Set(c.secondaryTags).size === c.secondaryTags.length,
+  { message: "primaryTags／secondaryTags 不可有重複元素" });
 export type ChampionMeta = z.infer<typeof ChampionMetaSchema>;
 
 // ── 選手英雄池項目 ───────────────────────────────────────
@@ -93,6 +95,8 @@ export const SeriesDatasetSchema = z.object({
   completedGames: z.array(GameDraftRecordSchema).max(4),
   currentBans: z.array(z.string()).max(10).default([]), // 本場（Game N）已確定的 Ban
 }).superRefine((d, ctx) => {
+  if (d.ourTeam.side !== "BLUE" || d.opponent.side !== "RED")
+    ctx.addIssue({ code: "custom", message: "ourTeam.side 必須為 BLUE、opponent.side 必須為 RED" });
   const locked = d.completedGames.flatMap(g => [...g.bluePicks, ...g.redPicks]);
   if (new Set(locked).size !== locked.length)
     ctx.addIssue({ code: "custom", message: "Fearless 違規：已完成場次出現重複英雄" });

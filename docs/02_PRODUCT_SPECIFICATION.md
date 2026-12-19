@@ -186,8 +186,9 @@ export interface EvaluatedChampion {
   oppDebtBan?: number; sBottle?: number; sFunc?: number;
   banRank?: number | null;       // 被 BAN_BAIT／IGNORE 排除時為 null
   blastRadius: FunctionTag[];    // 移除此英雄後新增破產的功能
+  zeroComfortLeft: boolean;      // 移除後指派選手已無 SIGNATURE／COMFORT（§3.4；Block 02 補）
   flexContention: boolean;
-  reasons: { headline: string; evidence: EvidenceCard };
+  reasons?: { headline: string; evidence: EvidenceCard }; // Block 03 由 reasons.ts 填入
   activeOverride: ChampionOverride;
 }
 
@@ -426,18 +427,20 @@ $R_{\text{eff}}$：SMB — Bastion **1.85**（Protect target）、Kestrel 2.50�
 | 英雄 | 指派選手 | $P$ | $D_{\text{pool}}$ | $D_{\text{func}}$ | $D_{\text{reveal}}$ | DraftDebt | NetPick | 燈號 |
 |---|---|---|---|---|---|---|---|---|
 | Hwei | Soren | 61.54 | 30.61 | 25.00 | 0 | 29.20 | 23.11 | PLAY NOW |
-| Wukong | Kestrel | 59.60 | 40.00 | 25.00 | 0 | 34.12 | 16.54 | CONDITIONAL |
+| Wukong | Kestrel | 59.60 | 40.00 | 25.00 | 0 | 34.125¹ | 16.54 | CONDITIONAL |
 | Jarvan IV | Kestrel | 48.10 | 30.00 | 21.25 | 0 | 26.91 | 13.98 | CONDITIONAL |
-| Xayah | Vale | 58.92 | 47.62 | 25.00 | 0 | 38.12 | 11.96 | CONDITIONAL |
-| Thresh | Halden | 54.96 | 47.62 | 25.00 | 0 | 38.12 | 8.59 | CONDITIONAL |
-| Draven | Vale | 31.68 | 16.67 | 25.00 | 0 | 21.88 | 5.05 | CONDITIONAL |
-| Viktor | Soren | 44.21 | 14.29 | 59.00 | 0 | 38.47 | −0.90 | CONDITIONAL |
-| Lucian | Vale | 55.23 | 35.71 | 59.00 | 0 | 49.73 | −2.78 | CONDITIONAL |
+| Xayah | Vale | 58.92 | 47.62 | 25.00 | 0 | 38.125¹ | 11.96 | CONDITIONAL |
+| Thresh | Halden | 54.96 | 47.62 | 25.00 | 0 | 38.125¹ | 8.59 | CONDITIONAL |
+| Draven | Vale | 31.68 | 16.67 | 25.00 | 0 | 21.875¹ | 5.05 | CONDITIONAL |
+| Viktor | Soren | 44.21 | 14.29 | 59.00 | 0 | 38.475¹ | −0.90 | CONDITIONAL |
+| Lucian | Vale | 55.23 | 35.71 | 59.00 | 0 | 49.725¹ | −2.78 | CONDITIONAL |
 | Azir | Soren | 78.34 | 40.82 | 94.75 | 0 | 71.17 | −4.58 | **HOLD** |
-| Nami | Halden | 52.02 | 35.71 | 59.00 | 0 | 49.73 | −5.51 | CONDITIONAL |
+| Nami | Halden | 52.02 | 35.71 | 59.00 | 0 | 49.725¹ | −5.51 | CONDITIONAL |
 | Ornn | Bastion | 51.34 | 40.54 | 55.25 | 0 | 50.29 | −6.65 | CONDITIONAL |
 | Aurora | Bastion | 62.25 | 40.54 | 25.00 | **25** | 60.66 | −7.74 | CONDITIONAL |
-| Poppy | Kestrel | 57.66 | **50.00**（30+20 保費） | 59.00 | 0 | 57.23 | −8.22 | CONDITIONAL |
+| Poppy | Kestrel | 57.66 | **50.00**（30+20 保費） | 59.00 | 0 | 57.225¹ | −8.22 | CONDITIONAL |
+
+> ¹ 精確值剛好落在 `.xx5`（例：Wukong $1.05 \times 32.5 = 34.125$），兩位小數四捨五入會撞上 `toBeCloseTo(x, 2)` 的容差邊界（浮點誤差）。黃金表與測試一律寫 3 位精確值。（Block 02 校正，Opus 5.5）
 
 #### 3.8.5 Ban 排行（對手，`2:1`，乘數 1.105）
 
@@ -467,7 +470,7 @@ Lee Sin 跨比分：`2:1` 72.30、`1:2` 67.07、`2:2` 65.43。
 
 | 項目 | 方案 A：G4 選 Azir | 方案 B：G4 選 Hwei | 差額 |
 |---|---|---|---|
-| DraftDebt | 71.17 | 29.20 | **Regret = 41.97** |
+| DraftDebt | 71.17 | 29.20 | **Regret = 41.98** |
 | Soren $R_{\text{eff}}$ after | 1.45 | 1.70 | −0.25 |
 | Scaling after | 0.725 BANKRUPT | 1.35 CRITICAL | A 多一個破產 |
 | AP Damage after | 1.85 CRITICAL | 2.10 THIN | |
