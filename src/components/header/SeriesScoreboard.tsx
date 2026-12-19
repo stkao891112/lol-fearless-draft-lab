@@ -1,6 +1,5 @@
 // T1 實作（MiniMax）。T0 stub：保留 export 名稱與無 props 的簽名。
 // docs/02 §5.2 主戰情室頂部前兩行：標題／比分／場次／賽制＋模式切換、比分按鈕列＋Import／Reset Demo。
-import { useEffect } from "react";
 import { useDraftStore } from "../../store/useDraftStore";
 import type { View } from "../../store/types";
 import { gameNumberOf, scoresFor } from "../ui/constants";
@@ -10,14 +9,6 @@ const VIEW_BUTTONS: readonly { view: View; label: string }[] = [
   { view: "WAR_ROOM", label: "90s War Room" },
   { view: "PREP", label: "Prep" },
 ];
-
-/** 焦點在可輸入元素時不觸發快捷鍵（避免打字誤觸） */
-function isEditableTarget(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  if (target.isContentEditable) return true;
-  const tag = target.tagName;
-  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
-}
 
 export function SeriesScoreboard() {
   const format = useDraftStore((s) => s.dataset.format);
@@ -33,28 +24,7 @@ export function SeriesScoreboard() {
   const gameNumber = gameNumberOf(scoreState);
   const [ours = "0", theirs = "0"] = scoreState.split(":");
 
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (isEditableTarget(e.target)) return;
-
-      const key = e.key;
-      if (key.length === 1 && key >= "1" && key <= "9") {
-        const target = scores[Number(key) - 1];
-        if (target !== undefined) setScore(target); // BO3 只有 4 顆 → 5–9 無作用
-        return;
-      }
-
-      const lower = key.toLowerCase();
-      if (lower === "w") setView("WAR_ROOM");
-      else if (lower === "p") setView("PREP");
-      else if (lower === "m") setView("MAIN");
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [scores, setScore, setView]);
+  // 全域快捷鍵（1–9、W／P／M）已移到 App 層 useGlobalHotkeys，切到 War Room／Prep 仍有效。
 
   const handleReset = () => {
     if (window.confirm("Reset to demo series? Saved changes will be cleared.")) {
