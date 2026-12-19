@@ -57,14 +57,14 @@
 
 ### Block 07（H13–H14）：**[P0 凍結線]** GRID 離線腳本＋合規檢查＋首次部署
 
-- [ ] `scripts/ingest-grid.ts`（docs/02 §6.1）：先用自製 5 行假 `.jsonl` 測試（假檔放 `data/raw/`，被 `.gitignore` 擋住）
-- [ ] `scripts/check-compliance.ts`（docs/02 §6.2）＋ `package.json` script
-- [ ] Vercel 連 GitHub repo，部署成功，取得 Live URL
-- [ ] **P0 凍結判定（硬砍線）：** 以下全部打勾才可進 Block 08，否則 Block 08 改為「補 P0」
-  - [ ] 黃金測資全綠
-  - [ ] docs/03 §2 段落 A～D 可在 Live URL 上完整走完
-  - [ ] `check-compliance` 通過
-  - [ ] Live URL 無痕視窗可開
+- [x] `scripts/ingest-grid.ts`（docs/02 §6.1）：先用自製 5 行假 `.jsonl` 測試（假檔放 `data/raw/`，被 `.gitignore` 擋住）
+- [x] `scripts/check-compliance.ts`（docs/02 §6.2）＋ `package.json` script
+- [x] Vercel 連 GitHub repo，部署成功，取得 Live URL（https://lol-fearless-draft-lab.vercel.app/）
+- [x] **P0 凍結判定（硬砍線）：** 以下全部打勾才可進 Block 08，否則 Block 08 改為「補 P0」
+  - [x] 黃金測資全綠
+  - [x] docs/03 §2 段落 A～D 可在 Live URL 上完整走完
+  - [x] `check-compliance` 通過
+  - [x] Live URL 無痕視窗可開
 
 ### Block 08（H15–H16）：**[P1 加分線]** Regret 抽屜＋JSON 匯入＋SVG 徽章
 
