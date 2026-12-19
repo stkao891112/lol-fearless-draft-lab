@@ -311,13 +311,17 @@ export function attachReasons(
     return baseline.get(champ.championId)?.decision === "HOLD_FOR_LATER";
   };
 
-  const ourChampions = series.ourChampions.map(champ => ({
-    ...champ,
-    reasons: {
-      headline: ourHeadline(blueCtx, champ, series, isFlip(champ)) + suffixes(blueCtx, champ),
-      evidence: buildEvidence(blueCtx, champ, series),
-    },
-  }));
+  const ourChampions = series.ourChampions.map(champ => {
+    const unlock = isFlip(champ);
+    return {
+      ...champ,
+      reasons: {
+        headline: ourHeadline(blueCtx, champ, series, unlock) + suffixes(blueCtx, champ),
+        evidence: buildEvidence(blueCtx, champ, series),
+        unlock,
+      },
+    };
+  });
 
   const oppChampions = series.oppChampions.map(champ => ({
     ...champ,
@@ -339,7 +343,8 @@ export function attachReasons(
  * docs/02 §5.3 三張卡選取。輸入必須是 attachReasons 之後的 series（headline 直接取用）。
  * ban：banList 第 1 名（MUST_BAN 已釘選置頂）；banList 空 → null
  * pick：有 HOLD → DraftDebt 最高者 kind=HOLD，playInstead = NetPick 最高的 PLAY_NOW（沒有則 null）；
- *       無 HOLD → NetPick 最高的 PLAY_NOW，SIGNATURE 為 UNLOCK 否則 PLAY；
+ *       無 HOLD → NetPick 最高的 PLAY_NOW，headline 為翻轉 Unlock（reasons.unlock）才標 UNLOCK，否則 PLAY
+ *       （2026-12-19 使用者裁定 A：kind 與 headline 一致，不再只看 SIGNATURE）；
  *       無 PLAY_NOW → NetPick 最高的 CONDITIONAL，kind=BEST_CONDITIONAL；ourChampions 空 → null
  * protect：series.protect
  */
@@ -402,7 +407,7 @@ export function selectWarRoom(series: EvaluatedSeries): WarRoomCards {
       const play = best(playNows, byNet);
       if (play !== null) {
         pick = {
-          kind: play.effectiveTier === "SIGNATURE" ? "UNLOCK" : "PLAY",
+          kind: play.reasons?.unlock === true ? "UNLOCK" : "PLAY",
           championId: play.championId,
           draftDebt: play.draftDebt ?? 0,
           netPickScore: play.netPickScore ?? 0,

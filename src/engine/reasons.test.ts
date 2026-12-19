@@ -451,3 +451,29 @@ describe("純函數與不變性", () => {
     }
   });
 });
+
+// 2026-12-19 使用者裁定 A：卡 2 kind=UNLOCK 只在 headline 為翻轉 Unlock 時，否則 PLAY
+describe("selectWarRoom 卡 2 UNLOCK 與 headline 一致（裁定 A）", () => {
+  const ign = { BLUE: { Azir: { status: "IGNORE" as const, tags: [] } }, RED: {} };
+  const atO = (s: ScoreState) => attachReasons(dataset, evaluateSeries(dataset, s, ign), ign);
+
+  it("Azir IGNORE @ 0:2：Wukong 是 SIGNATURE 但未翻轉 → PLAY（不是 UNLOCK）", () => {
+    const series = atO("0:2");
+    const cards = selectWarRoom(series);
+    expect(cards.pick?.championId).toBe("MonkeyKing");
+    const champ = series.ourChampions.find(c => c.championId === "MonkeyKing");
+    expect(champ?.effectiveTier).toBe("SIGNATURE");
+    expect(champ?.reasons?.unlock).toBe(false);
+    expect(cards.pick?.kind).toBe("PLAY");
+    expect(cards.pick?.headline.startsWith("Play Wukong now:")).toBe(true);
+  });
+
+  it("9 種比分 × 預設／Azir IGNORE：kind=UNLOCK ⇔ headline 以 Unlock 開頭", () => {
+    const scores: ScoreState[] = ["0:0","1:0","0:1","2:0","1:1","0:2","2:1","1:2","2:2"];
+    for (const s of scores) for (const series of [at(s), atO(s)]) {
+      const pick = selectWarRoom(series).pick;
+      expect(pick).not.toBeNull();
+      expect(pick?.kind === "UNLOCK").toBe(pick?.headline.startsWith("Unlock ") ?? false);
+    }
+  });
+});

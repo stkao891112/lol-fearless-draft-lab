@@ -41,7 +41,9 @@ export interface EvaluatedChampion {
   zeroComfortLeft: boolean;      // §3.4：移除後指派選手已無 SIGNATURE／COMFORT
   flexContention: boolean;
   /** Block 03 由 reasons.ts 填入；Block 02 引擎不產生 */
-  reasons?: { headline: string; evidence: EvidenceCard };
+  reasons?: { headline: string; evidence: EvidenceCard;
+             /** 我方專用：headline 採「翻轉 Unlock」模板時為 true（War Room 卡 2 kind=UNLOCK 的依據） */
+             unlock?: boolean };
   activeOverride: ChampionOverride;
 }
 

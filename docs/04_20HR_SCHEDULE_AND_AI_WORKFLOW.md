@@ -34,12 +34,12 @@
 
 ### Block 04（H07–H08）：主戰情室 UI 上半部
 
-- [ ] Tailwind `@theme` 色彩 token（docs/02 §5.1）
-- [ ] `SeriesScoreboard`（比分、場次、9 顆比分按鈕、鍵盤 `1`–`9`、模式切換）
-- [ ] `LockoutStrip`（30 隻，依場次分組、藍框／紅框）
-- [ ] `PoolColumn` ×2（左藍、右紅；選手列＋ $R_{\text{eff}}$ ＋英雄卡＋分層徽章＋燈號＋Low Sample 標籤；Protect／Bottleneck 標記）
-- [ ] 暫用文字縮寫徽章代替頭像（P1 再換）
-- [ ] **檢查點：** 1440×900 與 1280×720 截圖，三欄不重疊
+- [x] Tailwind `@theme` 色彩 token（docs/02 §5.1）
+- [x] `SeriesScoreboard`（比分、場次、9 顆比分按鈕、鍵盤 `1`–`9`、模式切換）
+- [x] `LockoutStrip`（30 隻，依場次分組、藍框／紅框）
+- [x] `PoolColumn` ×2（左藍、右紅；選手列＋ $R_{\text{eff}}$ ＋英雄卡＋分層徽章＋燈號＋Low Sample 標籤；Protect／Bottleneck 標記）
+- [x] 暫用文字縮寫徽章代替頭像（P1 再換）
+- [x] **檢查點：** 1440×900 與 1280×720 截圖，三欄不重疊
 
 ### Block 05（H09–H10）：主戰情室 UI 核心區
 
