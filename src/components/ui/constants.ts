@@ -71,8 +71,8 @@ export const TAG_GLYPH: Record<FunctionTag, string> = {
 export interface ChampionTokenProps {
   championId: string;
   name: string;
-  role?: Role;
-  primaryTag?: FunctionTag;
+  role?: Role | undefined;
+  primaryTag?: FunctionTag | undefined;
   size?: number;          // px，預設 28
   /** true = 直接畫 SVG（列印頁使用） */
   forceSvg?: boolean;

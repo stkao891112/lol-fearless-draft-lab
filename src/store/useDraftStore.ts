@@ -243,14 +243,39 @@ export function createDraftStore(storage?: StateStorage) {
                 ),
               };
             }
+            const data = parsed.data;
+            const semantic: string[] = [];
+            const maxCompleted = data.format === "BO5" ? 4 : 2;
+            if (data.completedGames.length > maxCompleted) {
+              semantic.push(
+                `completedGames: ${data.format} allows at most ${maxCompleted} completed games`,
+              );
+            }
+            const winsNeeded = data.format === "BO5" ? 3 : 2;
+            const wins = { BLUE: 0, RED: 0 };
+            for (const g of data.completedGames) wins[g.winner] += 1;
+            if (wins.BLUE >= winsNeeded || wins.RED >= winsNeeded) {
+              semantic.push("completedGames: series already decided");
+            }
+            const locked = new Set(
+              data.completedGames.flatMap((g) => [...g.bluePicks, ...g.redPicks]),
+            );
+            const seenBans = new Set<string>();
+            data.currentBans.forEach((id, i) => {
+              if (locked.has(id)) semantic.push(`currentBans.${i}: ${id} is already locked by Fearless`);
+              if (seenBans.has(id)) semantic.push(`currentBans.${i}: duplicate ban ${id}`);
+              seenBans.add(id);
+            });
+            if (semantic.length > 0) return { ok: false, issues: semantic };
+
             set({
-              dataset: parsed.data,
-              overrides: buildDefaultOverrides(parsed.data),
+              dataset: data,
+              overrides: buildDefaultOverrides(data),
               isImported: true,
               selectedChampion: null,
               compare: { a: null, b: null, kind: "PICK" },
               // 換成 BO3 資料時，目前比分若不適用就回到 0:0
-              scoreState: isScoreValidFor(parsed.data, get().scoreState) ? get().scoreState : "0:0",
+              scoreState: isScoreValidFor(data, get().scoreState) ? get().scoreState : "0:0",
             });
             return { ok: true };
           },

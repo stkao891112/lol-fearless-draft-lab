@@ -1,6 +1,8 @@
 // T1 實作（MiniMax）。T0 stub：保留 export 名稱與無 props 的簽名。
 // docs/02 §5.2 主戰情室頂部前兩行：標題／比分／場次／賽制＋模式切換、比分按鈕列＋Import／Reset Demo。
+import { useState } from "react";
 import { useDraftStore } from "../../store/useDraftStore";
+import { ImportDialog } from "../import/ImportDialog";
 import type { View } from "../../store/types";
 import { gameNumberOf, scoresFor } from "../ui/constants";
 
@@ -19,6 +21,7 @@ export function SeriesScoreboard() {
   const setScore = useDraftStore((s) => s.setScore);
   const setView = useDraftStore((s) => s.setView);
   const resetDemo = useDraftStore((s) => s.resetDemo);
+  const [importOpen, setImportOpen] = useState(false);
 
   const scores = scoresFor(format);
   const gameNumber = gameNumberOf(scoreState);
@@ -90,12 +93,12 @@ export function SeriesScoreboard() {
         <div className="ml-auto flex items-center gap-1">
           <button
             type="button"
-            disabled
-            title="Block 06"
-            className="cursor-not-allowed rounded border border-line bg-bg px-2 py-1 text-xs font-semibold text-muted opacity-60"
+            onClick={() => { setImportOpen(true); }}
+            className="rounded border border-line bg-bg px-2 py-1 text-xs font-semibold text-muted hover:text-text"
           >
             Import
           </button>
+          <ImportDialog open={importOpen} onClose={() => { setImportOpen(false); }} />
           <button
             type="button"
             onClick={handleReset}

@@ -68,7 +68,7 @@
 
 ### Block 08（H15–H16）：**[P1 加分線]** Regret 抽屜＋JSON 匯入＋SVG 徽章
 
-- [ ] `RegretDrawer`（PICK 與 BAN 兩種模式；數字對照 docs/02 §3.8.6：Azir vs Hwei Regret 41.97、Leona vs Lee Sin 8.96）
+- [ ] `RegretDrawer`（PICK 與 BAN 兩種模式；數字對照 docs/02 §3.8.6：Azir vs Hwei Regret 41.98、Leona vs Lee Sin 8.96）
 - [ ] `Import GRID Summary JSON`（`safeParse`、前 5 個錯誤、失敗保留原資料）
 - [ ] `ChampionToken`：Data Dragon 頭像（版本號寫在 constants）＋ `onError`／列印／離線改 SVG（縮寫＋分層色環＋主功能圖示）
 - [ ] **H16 結束強制停止新功能**（未完成的 P1 項目從 UI 隱藏，不留半成品）

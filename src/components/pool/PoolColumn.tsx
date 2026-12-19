@@ -1,6 +1,6 @@
 // T2 實作（MiniMax）｜docs/02 §5.2 左右欄、§5.6 防呆顯示。
 // 資料一律從 selector（useEvaluatedSeries）與 store dataset 取得，不自行呼叫 evaluateSeries。
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import type { Role, SeriesDataset, Side } from "../../data/schema";
 import { ROLE_ORDER } from "../../engine/constants";
 import type { EvaluatedChampion, EvaluatedSeries, TeamSummary } from "../../engine/types";
@@ -9,6 +9,7 @@ import { useDraftStore } from "../../store/useDraftStore";
 import { SIDE_META } from "../ui/constants";
 import { ChampionCard } from "./ChampionCard";
 import { PlayerRow } from "./PlayerRow";
+import { RegretDrawer } from "../regret/RegretDrawer";
 
 /** 兩位小數；先加 1e-9 吸收浮點誤差，與引擎 fmt2 顯示一致 */
 function fmt2(x: number): string {
@@ -48,6 +49,8 @@ export function PoolColumn({ side }: { side: Side }) {
 
   const gamesByPlayerChampion = useMemo(() => poolGamesOf(dataset, side), [dataset, side]);
   const nameById = useMemo(() => championNamesOf(dataset), [dataset]);
+  const tagById = useMemo(() => new Map(dataset.champions.map(c => [c.id, c.primaryTags[0]])), [dataset]);
+  const [compareOpen, setCompareOpen] = useState(false);
   const players = useMemo(
     () => [...team.players].sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role)),
     [team],
@@ -115,6 +118,8 @@ export function PoolColumn({ side }: { side: Side }) {
                 side={side}
                 champion={card}
                 displayName={nameById.get(card.championId) ?? card.championId}
+                role={player.role}
+                primaryTag={tagById.get(card.championId)}
                 games={gamesByPlayerChampion.get(`${player.id}\u0000${card.championId}`) ?? 0}
               />
             ))}
@@ -123,9 +128,19 @@ export function PoolColumn({ side }: { side: Side }) {
       })}
 
       {side === "BLUE" && (
-        <p className="min-w-0 truncate text-[11px] font-medium text-muted">
-          HOLD LIST: {holdNames.length > 0 ? holdNames.join(", ") : "—"}
-        </p>
+        <div className="flex min-w-0 items-center gap-2">
+          <p className="min-w-0 flex-1 truncate text-[11px] font-medium text-muted">
+            HOLD LIST: {holdNames.length > 0 ? holdNames.join(", ") : "—"}
+          </p>
+          <button
+            type="button"
+            onClick={() => { setCompareOpen(true); }}
+            className="shrink-0 rounded border border-line bg-bg px-2 py-0.5 text-[11px] font-semibold text-muted hover:text-text"
+          >
+            ⇄ Compare A/B (Regret)
+          </button>
+          <RegretDrawer open={compareOpen} onClose={() => { setCompareOpen(false); }} />
+        </div>
       )}
     </div>
   );

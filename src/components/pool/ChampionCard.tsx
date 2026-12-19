@@ -4,7 +4,9 @@ import type { Side } from "../../data/schema";
 import type { EvaluatedChampion } from "../../engine/types";
 import { useDraftStore } from "../../store/useDraftStore";
 import { useOverrideTrigger } from "../override/useOverrideTrigger";
-import { SampleTag, SignalBadge, TierBadge, TokenAvatar } from "../ui/Badges";
+import { SampleTag, SignalBadge, TierBadge } from "../ui/Badges";
+import { ChampionToken } from "../ui/ChampionToken";
+import type { FunctionTag, Role } from "../../data/schema";
 import { useOpenOverride } from "../ui/overrideContext";
 
 interface ChampionCardProps {
@@ -14,9 +16,12 @@ interface ChampionCardProps {
   displayName: string;
   /** 指派選手池中該英雄的樣本場數；找不到時為 0 */
   games: number;
+  /** Block 08：SVG 備援外環色（指派選手位置）與角落圖示（primaryTags[0]） */
+  role?: Role | undefined;
+  primaryTag?: FunctionTag | undefined;
 }
 
-export function ChampionCard({ side, champion, displayName, games }: ChampionCardProps) {
+export function ChampionCard({ side, champion, displayName, games, role, primaryTag }: ChampionCardProps) {
   const isBait = champion.activeOverride.tags.includes("BAN_BAIT");
   // BLUE：HOLD 顯示 DraftDebt，其餘顯示 NetPickScore
   const score = champion.decision === "HOLD_FOR_LATER"
@@ -40,7 +45,7 @@ export function ChampionCard({ side, champion, displayName, games }: ChampionCar
       onPointerLeave={trigger.onPointerLeave}
       className="flex min-w-0 items-center gap-1.5 px-1.5 py-1 text-left"
     >
-      <TokenAvatar name={displayName} tier={champion.effectiveTier} size={24} />
+      <ChampionToken championId={champion.championId} name={displayName} role={role} primaryTag={primaryTag} size={24} />
       <span className="min-w-0 truncate text-xs font-medium text-text">{displayName}</span>
       <TierBadge tier={champion.effectiveTier} />
       <SampleTag games={games} />
