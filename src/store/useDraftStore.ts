@@ -266,11 +266,24 @@ export function createDraftStore(storage?: StateStorage) {
               if (seenBans.has(id)) semantic.push(`currentBans.${i}: duplicate ban ${id}`);
               seenBans.add(id);
             });
+            // 成功匯入必須等於「可持久化」：預設覆寫要通過 PersistedStateSchema 的同一套檢查（DeepSeek B08 #1）
+            const defaults = buildDefaultOverrides(data);
+            if (overrideIssues(data, defaults).length > 0) {
+              for (const side of ["BLUE", "RED"] as const) {
+                for (const [id, ov] of Object.entries(defaults[side])) {
+                  if (side === "BLUE" && ov.tags.includes("BAN_BAIT"))
+                    semantic.push(`ourTeam.defaultTacticalTags: BAN_BAIT on ${id} is only allowed for the opponent`);
+                  if (side === "RED" && (ov.tags.includes("REVEAL_COST") || ov.tags.includes("DRAFT_INSURANCE")))
+                    semantic.push(`opponent.defaultTacticalTags: REVEAL_COST/DRAFT_INSURANCE on ${id} are only allowed for our team`);
+                }
+              }
+              if (semantic.length === 0) semantic.push("(root): default overrides failed validation");
+            }
             if (semantic.length > 0) return { ok: false, issues: semantic };
 
             set({
               dataset: data,
-              overrides: buildDefaultOverrides(data),
+              overrides: defaults,
               isImported: true,
               selectedChampion: null,
               compare: { a: null, b: null, kind: "PICK" },

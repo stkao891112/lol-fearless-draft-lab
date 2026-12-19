@@ -16,23 +16,42 @@ export function ImportDialog({ open, onClose }: ImportDialogProps): JSX.Element 
   // onClose 存 ref，避免 inline arrow 讓 effect 每次 render 重跑而清掉錯誤訊息
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
+  // 每次選檔／關閉遞增；await 回來時序號不符就丟棄（連續上傳、讀檔中按 Cancel；DeepSeek B08 #3）
+  const requestRef = useRef(0);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!open) return;
     setIssues([]);
+    inputRef.current?.focus();
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onCloseRef.current();
+      if (e.key === "Escape") { e.preventDefault(); onCloseRef.current(); }
     };
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      requestRef.current += 1;
+    };
   }, [open]);
 
   if (!open) return null;
 
   const handleFile = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+    const input = e.target;
+    const file = input.files?.[0];
     if (!file) return;
-    const text = await file.text();
+    const req = ++requestRef.current;
+    let text: string;
+    try {
+      text = await file.text();
+    } catch (err) {
+      if (req !== requestRef.current) return;
+      setIssues([`(root): Could not read file — ${err instanceof Error ? err.message : String(err)}`]);
+      return;
+    } finally {
+      input.value = ""; // 同一檔案修正後可再次選取（DeepSeek B08 #5）
+    }
+    if (req !== requestRef.current) return;
 
     let json: unknown;
     try {
@@ -54,8 +73,12 @@ export function ImportDialog({ open, onClose }: ImportDialogProps): JSX.Element 
   };
 
   const copyErrors = async () => {
-    await navigator.clipboard.writeText(issues.join("\n"));
-    toast.success("Errors copied");
+    try {
+      await navigator.clipboard.writeText(issues.join("\n"));
+      toast.success("Errors copied");
+    } catch {
+      toast.error("Could not copy errors");
+    }
   };
 
   const listed = issues.slice(0, MAX_LISTED);
@@ -65,6 +88,7 @@ export function ImportDialog({ open, onClose }: ImportDialogProps): JSX.Element 
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg/80">
       <div
         role="dialog"
+        aria-modal="true"
         aria-label="Import GRID Summary JSON"
         className="w-full max-w-lg rounded-lg border border-line bg-panel p-5 text-text"
       >
@@ -73,6 +97,7 @@ export function ImportDialog({ open, onClose }: ImportDialogProps): JSX.Element 
         <input
           type="file"
           accept=".json,application/json"
+          ref={inputRef}
           aria-label="Choose JSON file"
           onChange={handleFile}
           className="mt-4 block w-full text-sm text-muted"

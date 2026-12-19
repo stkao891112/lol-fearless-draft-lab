@@ -22,6 +22,8 @@ export function useGlobalHotkeys(): void {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (isEditableTarget(e.target)) return;
+      // 互動式對話框（aria-modal）開著時，數字／W／P／M 不可穿透改到背後畫面（DeepSeek B08 #4）
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
       // §5.5：War Room／Prep 按 Esc 回 Main；Main 下不處理（留給 EvidenceCard／OverridePopover）；
       // 畫面內對話框自己處理 Esc 時會 preventDefault，這裡就不動作
       if (e.key === "Escape") {
